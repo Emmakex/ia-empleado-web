@@ -1,5 +1,14 @@
 # IA Empleado Web
 
+<!-- emmakex-portfolio-overview:v1 -->
+> **EN:** Public bilingual commercial website for IA Empleado, separate from the product runtime.
+>
+> **ES:** Web comercial pública y bilingüe de IA Empleado, separada del motor del producto.
+
+[Public portfolio](https://github.com/Emmakex/Emmakex/blob/main/docs/PORTFOLIO.md) · [Documentation standard](https://github.com/Emmakex/Emmakex/blob/main/docs/DOCUMENTATION_STANDARD.md)
+<!-- /emmakex-portfolio-overview -->
+
+
 Commercial website for **IA Empleado** at `iaempleado.com`.
 
 This repository is intentionally separate from [`Emmakex/ia-empleado`](https://github.com/Emmakex/ia-empleado).
