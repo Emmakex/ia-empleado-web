@@ -1,4 +1,4 @@
-name: IA Empleado Autonomous Growth Publisher
+name: IA Empleado Editorial Queue Publisher
 on:
   schedule:
     - cron: '15 13 * * *'
@@ -7,7 +7,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/growth-daily-publisher.yml'
-      - 'scripts/generate-daily-growth.mjs'
+      - 'scripts/growth-ready-queue.mjs'
+      - 'docs/GROWTH_AUTONOMOUS_PUBLISHING.md'
 permissions:
   contents: read
 concurrency:
@@ -24,119 +25,84 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/generate-daily-growth.mjs --self-test
+      - run: node scripts/growth-ready-queue.mjs --self-test
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: contract
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Require deliberate activation and scoped credentials
+      - name: Select and validate today's ChatGPT-prepared PR
+        id: queue
         env:
-          ENABLED: ${{ vars.GROWTH_PUBLISH_ENABLED }}
-          MODEL: ${{ vars.GROWTH_MODEL }}
-          API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          PUBLISH_TOKEN: ${{ secrets.GROWTH_GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          test "$ENABLED" = true || { echo "::error::Publisher is not activated"; exit 1; }
-          test -n "$MODEL" && test -n "$API_KEY" && test -n "$PUBLISH_TOKEN" || { echo "::error::Missing publisher configuration"; exit 1; }
-      - name: Check unresolved editorial PRs
-        env:
-          GH_TOKEN: ${{ secrets.GROWTH_GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          count="$(gh pr list --state open --base main --limit 100 --json headRefName --jq '[.[] | select(.headRefName | startswith("content/auto-growth-"))] | length')"
-          test "$count" = 0 || { echo "::error::Resolve previous editorial PR before another publication"; exit 1; }
-      - name: Research and generate one new ES/EN article
-        id: generate
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          GROWTH_MODEL: ${{ vars.GROWTH_MODEL }}
-        run: node scripts/generate-daily-growth.mjs
+          GH_TOKEN: ${{ secrets.GROWTH_GITHUB_TOKEN || github.token }}
+        run: node scripts/growth-ready-queue.mjs prepare
       - name: Install dependencies
-        if: steps.generate.outputs.created == 'true'
+        if: steps.queue.outputs.ready == 'true'
         run: npm install --no-audit --no-fund
-      - name: Validate before any push
-        if: steps.generate.outputs.created == 'true'
+      - name: Validate exact candidate against current main
+        if: steps.queue.outputs.ready == 'true'
         run: |
           set -euo pipefail
           node scripts/check-growth-content.mjs
           node --test scripts/test-verify-growth-production.mjs
           npm run typecheck
           npm run build
-      - name: Open scoped PR and require exact Growth CI
-        if: steps.generate.outputs.created == 'true'
-        id: pr
+      - name: Publish only the validated editorial PR
+        if: steps.queue.outputs.ready == 'true'
+        id: merge
         env:
-          GH_TOKEN: ${{ secrets.GROWTH_GITHUB_TOKEN }}
-          FILE: ${{ steps.generate.outputs.file }}
-          DAY: ${{ steps.generate.outputs.date }}
-        run: |
-          set -euo pipefail
-          [[ "$FILE" =~ ^content/growth/daily/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+\.articles\.json$ ]]
-          test -f "$FILE"
-          branch="content/auto-growth-$DAY"
-          git config user.name 'ia-empleado-growth'
-          git config user.email 'actions@users.noreply.github.com'
-          git switch -c "$branch"
-          git add -- "$FILE"
-          test "$(git diff --cached --name-only)" = "$FILE"
-          git commit -m "content(growth): daily bilingual publication $DAY"
-          sha="$(git rev-parse HEAD)"
-          gh auth setup-git
-          git push origin "HEAD:refs/heads/$branch"
-          url="$(gh pr create --base main --head "$branch" --title "content(growth): daily bilingual publication $DAY" --body "One new ES/EN article. Editorial contract, typecheck and build passed; exact Growth CI and live verification required.")"
-          echo "url=$url" >> "$GITHUB_OUTPUT"
-          run_id=""
-          for attempt in $(seq 1 36); do
-            run_id="$(gh run list --workflow growth-content-ci.yml --branch "$branch" --event pull_request --limit 10 --json headSha,databaseId --jq ".[] | select(.headSha == \"$sha\") | .databaseId" | head -n 1)"
-            if [ -n "$run_id" ]; then break; fi
-            sleep 10
-          done
-          test -n "$run_id" || { echo "::error::Exact Growth CI not triggered"; exit 1; }
-          gh run watch "$run_id" --exit-status --interval 15
-          gh pr merge "$url" --squash --match-head-commit "$sha"
-          test "$(gh pr view "$url" --json state --jq .state)" = MERGED
-          merged="$(gh pr view "$url" --json mergeCommit --jq .mergeCommit.oid)"
-          echo "merged=$merged" >> "$GITHUB_OUTPUT"
-      - name: Verify the exact published article on Hostinger
-        if: steps.generate.outputs.created == 'true'
+          GH_TOKEN: ${{ secrets.GROWTH_GITHUB_TOKEN || github.token }}
+          PR: ${{ steps.queue.outputs.pr }}
+          HEAD_SHA: ${{ steps.queue.outputs.sha }}
+          BASE_SHA: ${{ steps.queue.outputs.base }}
+          DAY: ${{ steps.queue.outputs.date }}
+        run: node scripts/growth-ready-queue.mjs merge
+      - name: Verify the exact release on Hostinger
+        if: steps.queue.outputs.ready == 'true'
         env:
-          MERGED: ${{ steps.pr.outputs.merged }}
+          MERGED: ${{ steps.merge.outputs.merged }}
+          FILE: ${{ steps.queue.outputs.file }}
           PRODUCTION_BASE_URL: https://iaempleado.com
         run: |
           set -euo pipefail
+          rm -- "$FILE"
           git fetch origin main
           git checkout --detach "$MERGED"
+          test "$(git diff --name-only HEAD^ HEAD -- content/growth)" = "$FILE"
+          node scripts/verify-growth-production.mjs --list-targets
           for attempt in $(seq 1 30); do
-            if node scripts/verify-growth-production.mjs; then
-              echo "Published and verified in ES/EN" >> "$GITHUB_STEP_SUMMARY"
+            if timeout 30s node scripts/verify-growth-production.mjs; then
+              echo 'Published and verified in ES/EN' >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
             sleep 10
           done
-          echo "::error::Merged content not verified on Hostinger"
+          echo '::error::Merged editorial content not verified on Hostinger'
           exit 1
       - name: Daily outcome
         if: always()
         env:
-          CREATED: ${{ steps.generate.outputs.created }}
-          PR: ${{ steps.pr.outputs.url }}
+          PR: ${{ steps.queue.outputs.pr }}
           RESULT: ${{ job.status }}
+          READY: ${{ steps.queue.outputs.ready }}
         run: |
           {
-            echo "## IA Empleado daily publisher"
+            echo '## IA Empleado editorial queue'
             echo "- Result: $RESULT"
-            echo "- New editorial candidate: $CREATED"
             echo "- PR: $PR"
-            echo "- Google indexing is not implied by HTTP verification."
+            echo "- New candidate: $READY"
+            echo '- No AI generation or research runs inside GitHub Actions.'
           } >> "$GITHUB_STEP_SUMMARY"

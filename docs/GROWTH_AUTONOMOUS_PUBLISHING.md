@@ -1,13 +1,14 @@
-# Autonomous Growth publishing
+# Editorial preparation in ChatGPT; delivery in GitHub Actions
 
-Scope: iaempleado.com only, one genuinely new bilingual article per Madrid day. No edits to existing owners or Search Console optimization. ChatGPT scheduling is retired. Ubuntu GitHub-hosted runner, consistent with existing CI.
+Scope: iaempleado.com. ChatGPT researches real SEO opportunities (Semrush / Search Console where available), checks canonical ownership and competing search intents, writes and optimizes complete ES/EN content, and sends it to GitHub. GitHub never generates or rewrites editorial content and requires no OpenAI API key, model or paid generation. ChatGPT scheduled publishing remains paused.
 
-Activation in repository Settings > Secrets and variables > Actions:
-- Secret OPENAI_API_KEY: project-restricted API key with owner-approved budget/rate limits. ChatGPT subscription does not include API usage.
-- Variable GROWTH_MODEL: available Responses API model with web search and sufficient output length.
-- Secret GROWTH_GITHUB_TOKEN: repository-scoped GitHub App installation token or fine-grained PAT with Contents/Pull requests read/write and Actions read. Use a short-lived credential where possible. Separate token triggers normal CI and deployment events.
-- Variable GROWTH_PUBLISH_ENABLED=true only after owner configures credentials and approves usage.
+## Editorial queue contract
+- Prepare a separate non-draft same-repository PR targeting main for each Madrid calendar day, on branch content/ready-growth-YYYY-MM-DD.
+- Exactly one new content/growth/daily/YYYY-MM-DD-<key>.articles.json or .landings.json file, containing exactly one bilingual record, with publishedAt and updatedAt matching the scheduled date. The key must match the filename. Follow the editorial policy, owner map, research evidence and word minimums. A ready branch is an explicit handoff for automated merge. Drafts are not published.
+- Prepare multiple days in advance with individual PRs; GitHub selects only today's date. A missing, ambiguous or invalid PR fails visibly. Missed dates require rescheduling in ChatGPT; no silent backdating. Existing publication dates prevent a duplicate daily slot.
+- Optimization of existing owners and opportunity research remain separate from new-content queue PRs; use the existing controlled SEO PR process, not this automatic publication path.
 
-Schedule: 13:15 UTC daily (14:15 winter, 15:15 summer Madrid); manual dispatch on main. PR runs self-test without API access. Each enabled run researches public search results, creates one isolated JSON article, validates contract, typecheck and build, opens a PR, waits for exact Growth CI, merges without bypass, then verifies production. Unresolved auto-PRs block further generation pending resolution. Duplicate dates block new generation. Failed checks fail the workflow, never claim publication. Citation URLs are stored as editorial evidence; web research is qualitative, not search-volume measurement. Review early runs for semantic overlap and factual quality. No new spend or credentials created by this change.
+## Delivery
+Daily 13:15 UTC (14:15 winter / 15:15 summer Madrid), or manual dispatch on main. The job checks exact successful Growth Content CI, verifies the same-repository PR and single-file scope, validates against the current main checkout, runs typecheck/build, merges with exact SHA and no bypass, then checks the exact release in Hostinger (ES/EN HTTP, text, canonical and sitemap hreflang). A changed main or PR head fails closed. The workflow does not claim Google indexing.
 
-Independent watchdog PR #220 still needs integration and production certification. The publisher does not replace Semrush or Search Console demand measurement. Production not certified until a real enabled run completes.
+Uses the native scoped GitHub token by default. An optional existing repository-scoped GROWTH_GITHUB_TOKEN can be used if deployment integration requires normal push-triggered Actions; native token writes suppress most chained Actions triggers. No additional credential or model is required for editorial generation. Hostinger deployment and merge permissions must be certified by the first real queue run. No secrets provisioned. Independent watchdog PR #220 remains separate.
