@@ -1,0 +1,69 @@
+name: Growth Daily Watchdog
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/growth-daily-watchdog.yml"
+      - "scripts/growth-daily-watchdog.mjs"
+  schedule:
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: growth-daily-watchdog-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/growth-daily-watchdog.mjs --self-test
+
+  production-check:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: self-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Count newly integrated owners (Madrid calendar day)
+        id: inventory
+        run: node scripts/growth-daily-watchdog.mjs
+      - name: Verify live ES/EN content and sitemap
+        if: steps.inventory.outcome == 'success'
+        env:
+          GROWTH_VERIFY_BASE_SHA: ${{ steps.inventory.outputs.base }}
+          GROWTH_VERIFY_HEAD_SHA: ${{ steps.inventory.outputs.head }}
+          PRODUCTION_BASE_URL: https://iaempleado.com
+        run: node scripts/verify-growth-production.mjs
+      - name: Check daily editorial continuity
+        if: always() && steps.inventory.outcome == 'success'
+        env:
+          NEW_OWNERS: ${{ steps.inventory.outputs.count }}
+        run: |
+          if [ "$NEW_OWNERS" -lt 1 ]; then
+            echo "::error::No new Growth owner integrated today. Optimizations do not count."
+            exit 1
+          fi
+      - name: Save independent editorial receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: growth-daily-receipt
+          path: growth-daily-receipt.json
+          if-no-files-found: warn
+          retention-days: 30
