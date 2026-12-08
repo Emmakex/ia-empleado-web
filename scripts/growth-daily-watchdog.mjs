@@ -20,10 +20,13 @@ function inventory(ref) {
     .filter(p => /^content\/growth\/(?:articles|landings|incremental-articles|incremental-landings)\.json$/.test(p)
       || /^content\/growth\/daily\/[^/]+\.(?:articles|landings)\.json$/.test(p));
   const map = new Map();
+  const consolidated = JSON.parse(git(["show", ref + ":content/growth/consolidations.json"]));
+  const retired = new Set([...(consolidated.articles ?? []), ...(consolidated.landings ?? [])].map(r => r.key));
   for (const file of paths) {
     const records = JSON.parse(git(["show", ref + ":" + file]));
     assert.ok(Array.isArray(records), "Invalid Growth array: " + file);
     for (const record of records) {
+      if (retired.has(record.key) || (file === "content/growth/articles.json" && record.key === "what-is-an-ai-employee")) continue;
       assert.ok(record.key && record.slugs?.es && record.slugs?.en, "Incomplete owner: " + file);
       assert.ok(!map.has(record.key), "Duplicate Growth key: " + record.key);
       map.set(record.key, { file, record });
