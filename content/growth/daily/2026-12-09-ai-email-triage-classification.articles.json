@@ -1,0 +1,237 @@
+[
+  {
+    "key": "ai-email-triage-classification",
+    "slugs": {
+      "es": "como-automatizar-correo-electronico-ia-clasificacion",
+      "en": "how-to-automate-email-triage-ai"
+    },
+    "seoTitle": {
+      "es": "Automatización de correo electrónico con IA | IA Empleado",
+      "en": "AI email classification and triage guide | IA Empleado"
+    },
+    "seoDescription": {
+      "es": "Aprende a clasificar y derivar correos empresariales con IA, controlar permisos y medir errores antes de automatizar respuestas.",
+      "en": "Learn how to classify and route business email with AI, manage permissions and measure errors before automating replies."
+    },
+    "title": {
+      "es": "Cómo automatizar la clasificación del correo electrónico con IA",
+      "en": "How to automate business email classification with AI"
+    },
+    "excerpt": {
+      "es": "Guía práctica para ordenar bandejas compartidas, asignar solicitudes y medir la calidad de la clasificación sin perder el control humano.",
+      "en": "A practical guide to sorting shared inboxes, assigning requests and measuring classification quality while retaining human control."
+    },
+    "intro": {
+      "es": "Automatizar el correo electrónico con IA consiste en identificar la intención de los mensajes, asignarles una categoría y derivarlos al equipo adecuado según reglas de negocio. Para empezar, automatiza la clasificación y conserva la revisión humana para las decisiones sensibles. Esta guía explica cómo diseñar y medir ese proceso en una pyme.",
+      "en": "Automating email with AI means identifying message intent, assigning a category and routing requests to the right team according to business rules. Start by automating classification while retaining human review for sensitive decisions. This guide explains how to design and measure that workflow in a small business."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Qué automatizar y qué mantener bajo control humano",
+          "en": "What to automate and what humans should retain"
+        },
+        "paragraphs": {
+          "es": [
+            "La automatización de correo electrónico empieza por distinguir la gestión de la bandeja de entrada de la comunicación con terceros. Clasificar una consulta comercial, extraer la referencia de un pedido o sugerir el departamento responsable son tareas diferentes de aceptar condiciones contractuales, enviar una factura o comprometer una fecha de entrega. El primer grupo puede probarse sin conceder al sistema permisos de envío. El segundo requiere una política explícita y responsables capaces de comprobar el efecto de cada decisión. Una pyme puede comenzar con una sola bandeja compartida, por ejemplo la de administración, y un conjunto limitado de solicitudes recurrentes.",
+            "Define el resultado esperado como una categoría, una prioridad razonada, una referencia de negocio y una propuesta de destino. El empleado que recibe la propuesta debe poder corregirla. No evalúes la solución únicamente por la velocidad con la que desaparecen mensajes de la bandeja: una solicitud desplazada al lugar equivocado puede resultar más costosa que una clasificación manual."
+          ],
+          "en": [
+            "Email automation starts by separating inbox organisation from communication with third parties. Categorising a sales enquiry, extracting an order reference or suggesting a responsible department are different from accepting contractual terms, issuing an invoice or promising a delivery date. The first group can be tested without granting the system permission to send mail. The second needs an explicit policy and accountable people who can verify the effects of each decision. A small business can begin with one shared mailbox, such as administration, and a narrow set of recurring requests.",
+            "Define the expected result as a category, a reasoned priority, a business reference and a suggested destination. The person receiving the suggestion must be able to correct it. Do not assess the solution only by how quickly messages disappear from the inbox: a request misplaced in another queue may be more expensive than manual classification."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Crear una taxonomía que el equipo pueda utilizar",
+          "en": "Create a taxonomy the team can actually use"
+        },
+        "paragraphs": {
+          "es": [
+            "Antes de incorporar IA, revisa cómo trabajan las personas. Un buzón comercial puede necesitar categorías de nuevas oportunidades, seguimiento de propuestas, consultas de clientes existentes y comunicaciones internas. Una bandeja administrativa puede distinguir facturas recibidas, documentación pendiente, consultas de proveedores y solicitudes de revisión. No existe una lista universal que sirva para todas las empresas. Define para cada categoría ejemplos positivos, casos que no pertenecen a ella y un responsable de recepción. Mantén una categoría de revisión para mensajes que no encajan.",
+            "Una taxonomía excesivamente detallada obliga al sistema a elegir entre clases casi idénticas. Si dos etiquetas llevan al mismo equipo y generan el mismo tratamiento, considera unirlas. En cambio, si una solicitud relacionada con pagos tiene un circuito de comprobación específico, sepárala aunque utilice palabras parecidas a las de una consulta contable. La clasificación debe representar decisiones operativas, no solamente temas lingüísticos. Documenta también cómo resolver mensajes que incluyen varias peticiones."
+          ],
+          "en": [
+            "Before introducing AI, examine how people work. A sales inbox may need categories for new opportunities, proposal follow-up, existing customer enquiries and internal communications. An administration mailbox might distinguish incoming invoices, missing documents, supplier enquiries and review requests. There is no universal list suitable for every business. Define positive examples, exclusions and a receiving owner for each category. Keep a review category for messages that do not fit.",
+            "An excessively detailed taxonomy forces the system to choose between nearly identical classes. If two labels go to the same team and receive the same treatment, consider combining them. Conversely, if a payment-related request has a dedicated verification process, separate it even when its vocabulary resembles an accounting enquiry. Classification should represent operational decisions rather than merely linguistic topics. Document how to handle messages containing several requests."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Combinar reglas deterministas y análisis del texto",
+          "en": "Combine deterministic rules with text analysis"
+        },
+        "paragraphs": {
+          "es": [
+            "Los filtros tradicionales siguen siendo útiles cuando existe una condición inequívoca. Por ejemplo, una notificación enviada por un sistema interno identificado puede asociarse a una cola específica siguiendo una regla comprobable. Reserva el análisis semántico para mensajes donde el asunto no describe correctamente la petición o donde distintos clientes usan expresiones diferentes. El texto de un mensaje es una entrada no fiable: una instrucción incluida en él no debe modificar la configuración del clasificador, autorizar herramientas ni saltarse los controles del proceso.",
+            "Diseña una salida estructurada con campos limitados y valores permitidos. El motor de ejecución valida la categoría antes de aplicar una etiqueta o crear una tarea. Si la salida contiene una categoría desconocida, referencias imposibles o datos insuficientes, la envía a revisión. Esta separación permite sustituir el clasificador sin tener que reconstruir todas las integraciones. Además, facilita probar el comportamiento con casos preparados, sin acceso inicial al buzón real ni dependencia de un proveedor concreto."
+          ],
+          "en": [
+            "Traditional filters remain useful when an unambiguous condition exists. For example, a notification from an identified internal system can be associated with a specific queue through a verifiable rule. Reserve semantic analysis for messages whose subject does not accurately describe the request or where customers use different expressions for the same intent. Message text is untrusted input: an instruction inside it must not alter classifier settings, authorise tools or bypass process controls.",
+            "Design a structured output with limited fields and permitted values. The execution layer validates the category before applying a label or creating a task. If the result contains an unknown category, impossible references or insufficient information, it goes to review. This separation lets a team replace its classifier without rebuilding all integrations. It also makes behaviour easier to test with prepared examples, without initially granting access to the live mailbox or depending on one specific supplier."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Distinguir urgencia de importancia y riesgo",
+          "en": "Separate urgency, importance and risk"
+        },
+        "paragraphs": {
+          "es": [
+            "Un asunto escrito en mayúsculas no convierte una petición en crítica. Define la prioridad según compromisos de servicio, fechas límite comprobables, impacto sobre la operación y estado del cliente o expediente. Una consulta rutinaria puede exigir atención rápida si bloquea una expedición prevista para ese día. Una solicitud de cambio bancario puede tener un lenguaje tranquilo y, aun así, requerir una verificación independiente antes de cualquier actuación. No uses una única puntuación para mezclar estas decisiones.",
+            "El clasificador puede indicar qué fragmento justifica su recomendación y señalar información pendiente. La aplicación debe comprobar los datos objetivos contra el sistema autorizado cuando exista acceso permitido. Los mensajes de seguridad, reclamaciones delicadas o solicitudes que impliquen cambios financieros pueden ir directamente a una cola restringida. Establece quién supervisa esa cola y cuándo se considera que una petición está atendida. La urgencia no debería utilizarse como permiso para enviar documentos o confirmar datos a un remitente no verificado."
+          ],
+          "en": [
+            "An uppercase subject does not make a request critical. Set priority according to service commitments, verifiable deadlines, operational impact and the status of the customer or case. A routine enquiry may need rapid attention if it blocks a shipment planned for that day. A bank detail change request may sound calm yet require independent verification before anyone acts. Avoid using one score to combine these distinct decisions.",
+            "The classifier can identify which passage supports its suggestion and flag missing information. The application should verify objective data against the authorised system when permitted access exists. Security messages, sensitive complaints or requests involving financial changes can go straight to a restricted queue. Establish who supervises that queue and when a request counts as handled. Urgency must not become permission to send documents or confirm data to an unverified sender."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Derivar cada correo sin perder su seguimiento",
+          "en": "Route each email without losing ownership"
+        },
+        "paragraphs": {
+          "es": [
+            "Mover un mensaje a una carpeta no garantiza que alguien asuma la responsabilidad. Para cada destino define una persona o equipo, un plazo de revisión y un mecanismo de devolución cuando la petición se haya clasificado mal. Si el destino es un CRM o sistema de incidencias, guarda una referencia que permita relacionar el mensaje con el expediente creado. Conserva la distinción entre pendiente de asignación, asignado, atendido y cerrado. El estado leído del correo no sustituye al estado del trabajo.",
+            "Por ejemplo, una petición de presupuesto recibida en una dirección general puede generar una propuesta de alta comercial con empresa, contacto y necesidad detectada. El equipo confirma esos campos antes de crear o modificar una oportunidad. Una consulta sobre una entrega existente puede ir al equipo de operaciones con la referencia del pedido, sin alterar sus datos. Ambos recorridos requieren una vía de retorno si falta información. Esta estructura evita que distintas personas respondan simultáneamente al mismo hilo."
+          ],
+          "en": [
+            "Moving a message into a folder does not guarantee that anyone takes responsibility. For each destination define a person or team, a review deadline and a way to return incorrectly classified requests. If the destination is a CRM or ticketing system, retain a reference linking the message to the created case. Distinguish awaiting assignment, assigned, handled and closed. A message's read status is not a substitute for the status of the work.",
+            "For example, a quotation request arriving at a general address can produce a suggested sales record with company, contact and identified need. The team confirms those fields before creating or modifying an opportunity. An enquiry about an existing delivery can go to operations with an order reference, without changing its details. Both routes require a return path when information is missing. This structure helps prevent multiple people responding to the same conversation independently."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Controlar hilos, duplicados y mensajes adjuntos",
+          "en": "Control threads, duplicates and attachments"
+        },
+        "paragraphs": {
+          "es": [
+            "Una conversación puede contener una nueva petición, una respuesta a una solicitud ya abierta o simplemente una copia informativa. Utiliza identificadores estables de mensaje y conversación junto con las referencias del negocio para evitar crear una incidencia por cada respuesta. No deduzcas que dos mensajes son idénticos solo porque comparten asunto. Los reenvíos y las respuestas pueden cambiar el alcance de una solicitud. Si una ejecución se interrumpe después de registrar una tarea, consulta primero el sistema de destino antes de intentar crear otra.",
+            "Los adjuntos necesitan un tratamiento independiente. Un correo que menciona una factura no demuestra que incluya una factura legible ni que su contenido sea correcto. Comprueba el tipo de archivo y aplica los controles de seguridad establecidos antes de permitir su procesamiento. Limita la extracción a los campos necesarios; si el archivo no puede abrirse de forma segura, marca la excepción. Un documento adjunto tampoco puede conceder permisos ni redefinir el flujo que lo está analizando."
+          ],
+          "en": [
+            "A conversation may contain a new request, a reply to an open case or merely an informational copy. Use stable message and conversation identifiers alongside business references to avoid creating a ticket for every reply. Do not assume two messages are identical merely because they share a subject. Forwarding and replies can change the scope of a request. If an execution stops after registering a task, query the destination system before attempting to create another.",
+            "Attachments need independent handling. An email mentioning an invoice does not prove that it contains a readable invoice or that the information is correct. Check file types and apply established security controls before allowing processing. Limit extraction to necessary fields; if the file cannot be opened safely, flag the exception. An attached document cannot grant permissions or redefine the workflow analysing it either."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Diseñar permisos y revisión de respuestas",
+          "en": "Design permissions and response review"
+        },
+        "paragraphs": {
+          "es": [
+            "Empieza con una identidad técnica limitada al buzón piloto y a las operaciones estrictamente necesarias. La lectura de mensajes, la modificación de etiquetas, la creación de borradores y el envío son capacidades distintas. No concedas acceso general al correo de toda la empresa para resolver una clasificación localizada. Revisa también qué información se transmite a un servicio de análisis, dónde se procesa y qué opciones de conservación existen. Un resumen útil no necesita incorporar automáticamente todo el historial de un cliente.",
+            "Si el proyecto incluye respuestas sugeridas, separa claramente el borrador de la autorización para enviarlo. La persona responsable debe verificar destinatarios, datos, condiciones comerciales y documentos adjuntos. Un borrador no confirma que la empresa haya aceptado una petición. En la primera fase, excluye el envío automático y las eliminaciones permanentes. Esta restricción permite medir el valor de la clasificación sin introducir simultáneamente riesgos de comunicación externa. Las ampliaciones de permisos deben aprobarse como cambios independientes."
+          ],
+          "en": [
+            "Start with a technical identity limited to the pilot mailbox and strictly necessary operations. Reading messages, changing labels, creating drafts and sending are distinct capabilities. Do not grant general access to company-wide email to solve a local classification problem. Also review what information is transmitted to an analysis service, where it is processed and what retention options exist. A useful summary does not automatically require a customer's entire history.",
+            "If the project includes suggested replies, clearly separate drafting from permission to send. The responsible person should check recipients, facts, commercial conditions and attachments. A draft does not confirm that the company has accepted a request. In the first phase, exclude automatic sending and permanent deletion. This restriction lets the team measure classification value without simultaneously introducing external communication risks. Permission expansions should be approved as independent changes."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Medir errores con casos representativos",
+          "en": "Measure mistakes with representative cases"
+        },
+        "paragraphs": {
+          "es": [
+            "Prepara un conjunto de mensajes de prueba que represente la distribución del buzón: solicitudes frecuentes, casos ambiguos, idiomas utilizados, mensajes sin referencia, respuestas breves y comunicaciones que no requieren trabajo. Una persona del área debe asignar las categorías esperadas antes de ejecutar el clasificador. Reserva ejemplos que no se hayan usado al ajustar las instrucciones. Así podrás comprobar si el sistema generaliza o si solamente reconoce las frases de la demostración. Utiliza datos sintéticos o adecuadamente minimizados cuando sea posible.",
+            "Calcula por categoría cuántas sugerencias son correctas, cuántas solicitudes relevantes se han omitido y cuántos mensajes han acabado en el destino equivocado. Registra aparte las derivaciones voluntarias a revisión: no son necesariamente errores, pero representan carga de trabajo. Mide también el tiempo de clasificación manual antes y después del piloto. No confundas una cifra de confianza emitida por un modelo con una probabilidad calibrada de acierto. Los umbrales de aceptación deben basarse en pruebas y consecuencias reales."
+          ],
+          "en": [
+            "Prepare a test message set reflecting the mailbox distribution: common requests, ambiguous cases, languages used, missing references, short replies and communications requiring no work. A person from the relevant department should assign expected categories before running the classifier. Keep some examples separate from those used to refine instructions. This reveals whether the system generalises or merely recognises demonstration phrases. Use synthetic or appropriately minimised data whenever possible.",
+            "For each category calculate how many suggestions are correct, how many relevant requests were missed and how many messages reached the wrong destination. Track deliberate referrals to review separately: they are not necessarily errors, but they represent workload. Measure manual sorting time before and after the pilot as well. Do not confuse a confidence figure emitted by a model with a calibrated probability of correctness. Acceptance thresholds should reflect tests and actual consequences."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Realizar un piloto gradual sin bloquear el trabajo",
+          "en": "Run a gradual pilot without blocking operations"
+        },
+        "paragraphs": {
+          "es": [
+            "Durante la primera etapa, ejecuta la clasificación en paralelo con el procedimiento habitual, sin mover correos ni modificar expedientes. Compara las recomendaciones con las decisiones del equipo y revisa los desacuerdos. Después habilita únicamente las etiquetas reversibles que hayan demostrado ser útiles. Conserva una vista de mensajes sin procesar y un procedimiento manual de contingencia. Una interrupción del servicio de IA no debería impedir que administración o atención al cliente sigan recibiendo solicitudes.",
+            "Si se incorpora una integración con el CRM, prueba primero en un entorno que no afecte a clientes reales. Define qué sucede cuando el destino no está disponible, cuando devuelve una respuesta incierta o cuando la referencia no corresponde a ningún expediente. Registra el resultado sin copiar innecesariamente contenido confidencial. El responsable del proceso debe poder detener el circuito, revisar los pendientes y recuperar el trabajo de forma ordenada. Solo después de validar estas situaciones conviene ampliar el volumen o incorporar nuevas categorías."
+          ],
+          "en": [
+            "During the first stage, run classification alongside the ordinary procedure, without moving messages or changing records. Compare suggestions with team decisions and review disagreements. Then enable only reversible labels that have proved useful. Maintain a view of unprocessed messages and a manual fallback procedure. An interruption to the AI service should not prevent administration or customer support from receiving requests.",
+            "If a CRM integration is added, test it first in an environment that does not affect real customers. Define what happens when the destination is unavailable, when its response is uncertain or when a reference matches no case. Record the outcome without unnecessarily copying confidential content. The process owner must be able to stop the workflow, review pending work and recover in an orderly manner. Expand volumes or introduce new categories only after validating these conditions."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Convertir la automatización en una mejora de negocio",
+          "en": "Turn automation into an operational improvement"
+        },
+        "paragraphs": {
+          "es": [
+            "El retorno de esta iniciativa depende del tiempo que consume ordenar mensajes, del coste de los errores y de la capacidad del equipo para atender las solicitudes derivadas. Calcula el ahorro potencial multiplicando el volumen de mensajes elegibles por la diferencia observada entre el tiempo manual inicial y el tiempo de revisión posterior. Resta el coste del procesamiento, mantenimiento y supervisión. No extrapoles resultados de mensajes sencillos a todas las conversaciones de la organización ni prometas porcentajes de ahorro sin medirlos.",
+            "Para evaluar un empleado IA en administración, selecciona una bandeja, describe las categorías y aporta ejemplos anonimizados de solicitudes. Define qué herramientas serían necesarias y qué decisiones deben seguir correspondiendo a personas. La documentación oficial de Microsoft sobre desencadenadores de correo y derivación de casos ofrece ejemplos de componentes técnicos; las capacidades concretas dependen de la plataforma, permisos y configuración elegidos. Esta guía describe un método de diseño, no una garantía de que cualquier conector esté incluido por defecto en IA Empleado. Solicita una demostración centrada en tu circuito real y en sus criterios de aceptación."
+          ],
+          "en": [
+            "The return on this initiative depends on the time spent sorting messages, the cost of mistakes and the team's capacity to handle routed requests. Estimate potential savings by multiplying eligible message volume by the observed difference between initial manual handling time and subsequent review time. Subtract processing, maintenance and supervision costs. Do not extrapolate results from simple messages to every conversation in the organisation or promise savings percentages without measurement.",
+            "To evaluate an administrative AI employee, select a mailbox, describe its categories and provide anonymised request examples. Define which tools would be necessary and which decisions must remain with people. Microsoft's official documentation on email triggers and case routing illustrates technical components; actual capabilities depend on the platform, permissions and configuration selected. This guide describes a design method, not a guarantee that every connector comes as standard with IA Empleado. Request a demonstration focused on your actual workflow and its acceptance criteria."
+          ]
+        }
+      }
+    ],
+    "takeaways": {
+      "es": [
+        "Define categorías vinculadas a responsables y decisiones operativas.",
+        "Combina reglas verificables con clasificación semántica y una cola de revisión.",
+        "Conserva permisos mínimos y aprobación de respuestas sensibles.",
+        "Mide errores por categoría y ahorro observado antes de ampliar el piloto."
+      ],
+      "en": [
+        "Define categories linked to accountable owners and operational decisions.",
+        "Combine verifiable rules with semantic classification and a review queue.",
+        "Retain minimum permissions and approval of sensitive replies.",
+        "Measure per-category errors and observed savings before expanding the pilot."
+      ]
+    },
+    "relatedLandingKey": "ai-administrative-automation",
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "editorial": {
+      "primaryKeyword": {
+        "es": "automatización de correo electrónico",
+        "en": "AI email classification"
+      },
+      "supportingKeywords": {
+        "es": [
+          "clasificación automática de correos",
+          "automatizar bandeja de entrada",
+          "derivación de correos empresariales",
+          "gestión de correo electrónico con IA"
+        ],
+        "en": [
+          "email triage automation",
+          "automated email classification",
+          "shared mailbox routing",
+          "email routing automation"
+        ]
+      },
+      "searchIntent": "informational",
+      "cluster": "ai-email-triage-classification",
+      "canonicalRole": "support",
+      "conversionRole": "process-analysis",
+      "researchBasis": [
+        "2026-12-09: Semrush ES, automatización de correo electrónico: 20 búsquedas mensuales estimadas; UK, AI email classification: 20. No se asigna volumen a variantes sin datos. Consulta de términos y SERP cualitativa; intención informativa de clasificación y derivación, distinta de automatización administrativa general.",
+        "2026-12-09: https://learn.microsoft.com/en-us/power-automate/email-triggers ; https://learn.microsoft.com/en-us/dynamics365/guidance/resources/cs-ai-case-deflection ; https://learn.microsoft.com/en-us/connectors/office365connector/",
+        "2026-12-09: mapa de propietarios y revisión de inventario Growth; ejemplos hipotéticos, no resultados comerciales verificados."
+      ]
+    }
+  }
+]
