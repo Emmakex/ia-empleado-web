@@ -1,0 +1,237 @@
+[
+  {
+    "key": "bank-reconciliation-step-by-step",
+    "slugs": {
+      "es": "conciliacion-bancaria-paso-a-paso-ejemplo-ia",
+      "en": "how-to-automate-bank-reconciliation-step-by-step"
+    },
+    "seoTitle": {
+      "es": "Conciliación bancaria paso a paso con ejemplo | IA Empleado",
+      "en": "How to automate bank reconciliation: worked example | IA Empleado"
+    },
+    "seoDescription": {
+      "es": "Aprende a conciliar movimientos bancarios paso a paso con un ejemplo, reglas de cruce, control de diferencias y revisión humana.",
+      "en": "Learn how to automate bank reconciliation with a worked example, matching rules, exception checks and human review."
+    },
+    "title": {
+      "es": "Conciliación bancaria paso a paso: ejemplo y automatización con IA",
+      "en": "How to automate bank reconciliation: a step-by-step worked example"
+    },
+    "excerpt": {
+      "es": "Guía de implantación para conciliar extractos y contabilidad, resolver cobros agrupados y controlar errores antes de conectar un ERP.",
+      "en": "An implementation guide to matching bank statements and ledgers, resolving grouped receipts and controlling errors before connecting an ERP."
+    },
+    "intro": {
+      "es": "Para hacer una conciliación bancaria, prepara los movimientos del extracto y la contabilidad, aplica reglas de correspondencia, explica las diferencias y revisa las partidas pendientes. Puedes automatizar parte de ese trabajo con IA si conservas las comprobaciones de negocio y la responsabilidad contable. A continuación veremos un ejemplo y un método de implantación gradual.",
+      "en": "To reconcile a bank account, prepare statement and ledger movements, apply matching rules, explain differences and review outstanding items. You can automate part of this work with AI while retaining business checks and accounting accountability. This guide provides a worked example and a staged implementation method."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Qué significa conciliar una cuenta bancaria",
+          "en": "What it means to reconcile a bank account"
+        },
+        "paragraphs": {
+          "es": [
+            "Conciliar una cuenta bancaria consiste en explicar la relación entre los movimientos registrados por el banco y los que figuran en la contabilidad de la empresa durante un periodo. No basta con comprobar que ambos saldos finales coinciden. Dos errores de signo contrario podrían compensarse y ocultar un problema. El objetivo es justificar cada movimiento, reconocer diferencias temporales y documentar las incidencias que necesitan una decisión contable. Para automatizar este proceso conviene empezar con una cuenta, una moneda y un periodo cerrado, de modo que el equipo pueda contrastar el resultado con una conciliación manual.",
+            "La IA puede ayudar a interpretar referencias poco estructuradas y proponer asociaciones, pero la aceptación de una coincidencia debe depender de reglas verificables. Una recomendación de correspondencia no equivale a un asiento contable ni a una autorización de pago. Esta distinción permite diseñar un piloto útil sin conceder al sistema facultades financieras innecesarias."
+          ],
+          "en": [
+            "Reconciling a bank account means explaining the relationship between movements recorded by the bank and those recorded in the company's books over a defined period. Checking that the closing balances agree is not enough. Two errors in opposite directions might cancel each other out and conceal a problem. The objective is to account for every movement, recognise timing differences and document exceptions requiring an accounting decision. To automate this process, start with one account, one currency and a closed period so the team can compare results with a manual reconciliation.",
+            "AI can help interpret unstructured references and suggest associations, but acceptance of a match should depend on verifiable rules. A matching suggestion is not equivalent to a journal entry or payment authorisation. This distinction makes it possible to design a useful pilot without granting unnecessary financial powers."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Preparar los datos antes de aplicar reglas",
+          "en": "Prepare the data before applying rules"
+        },
+        "paragraphs": {
+          "es": [
+            "Reúne el extracto bancario y el mayor de la cuenta correspondiente. Comprueba que pertenecen a la misma entidad, cuenta, moneda e intervalo temporal. Conserva una referencia al documento de origen y registra la fecha de extracción. En una hoja de cálculo de trabajo pueden existir columnas para el identificador de movimiento, fecha contable, fecha valor, importe con signo, moneda y concepto. En la contabilidad añade la referencia del asiento, el documento relacionado y su estado. Normaliza los formatos, pero conserva también los datos originales para comprobar cualquier transformación.",
+            "Una importación debe detectar filas repetidas, fechas inválidas y cantidades que no se pueden interpretar. Comprueba que el total de movimientos importados explica el cambio entre el saldo inicial y el saldo final del extracto. Si el control no se cumple, detén la conciliación y examina el origen. Un sistema sofisticado no corrige por sí mismo la ausencia de páginas del extracto o una exportación contable incompleta."
+          ],
+          "en": [
+            "Gather the bank statement and the ledger for the corresponding account. Check that they belong to the same entity, account, currency and time interval. Keep a reference to the source document and record its extraction date. A working spreadsheet can include movement identifier, booking date, value date, signed amount, currency and description. On the accounting side, add the journal reference, related document and status. Normalise formats but retain original data so every transformation can be checked.",
+            "An import should detect repeated rows, invalid dates and amounts that cannot be interpreted. Confirm that the sum of imported movements explains the change between the opening and closing statement balances. If this control fails, stop reconciliation and investigate the source. A sophisticated system cannot independently correct missing statement pages or an incomplete accounting export."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Empezar por las coincidencias inequívocas",
+          "en": "Start with unambiguous matches"
+        },
+        "paragraphs": {
+          "es": [
+            "La primera regla debe buscar evidencias fuertes, como una referencia de operación compartida, una cuenta correcta y un importe compatible. Una factura de 420 euros puede aparecer en el extracto con el número de documento y el nombre abreviado del cliente. Si hay un único registro elegible y las condiciones se cumplen, se puede preparar una propuesta de conciliación. Define cómo se interpreta el signo de las cantidades y evita comparar movimientos de cuentas distintas. La coincidencia de importe por sí sola resulta insuficiente cuando hay varios candidatos.",
+            "Ordena las reglas desde las más restrictivas hasta las más flexibles. Una vez asociado un movimiento, exclúyelo de otras propuestas incompatibles. Conserva el motivo de la asociación y la versión de la regla aplicada. Si dos operaciones de 420 euros corresponden a clientes diferentes y el concepto bancario no las distingue, el sistema debe indicar la ambigüedad. La revisión de una persona es preferible a seleccionar arbitrariamente el primer resultado."
+          ],
+          "en": [
+            "The first rule should look for strong evidence, such as a shared transaction reference, the correct account and a compatible amount. A 420-euro invoice payment may appear on the statement with its document number and an abbreviated customer name. If there is exactly one eligible accounting record and conditions are satisfied, prepare a matching proposal. Define how amount signs are interpreted and avoid comparing movements from different accounts. Amount alone is insufficient when several candidates exist.",
+            "Order rules from most restrictive to more flexible. Once a movement has been matched, exclude it from incompatible proposals. Retain the reason for the association and the applied rule version. If two payments of 420 euros relate to different customers and the bank description cannot distinguish them, the system should flag ambiguity. Human review is preferable to arbitrarily selecting the first result."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Tratar los desfases de fechas sin ocultar diferencias",
+          "en": "Handle timing differences without hiding discrepancies"
+        },
+        "paragraphs": {
+          "es": [
+            "La fecha de una factura, la fecha de contabilización de un cobro y la fecha en que el banco registra la operación pueden ser distintas. Por ello, una regla puede admitir una ventana temporal definida por el responsable contable según el medio de cobro. No todas las cuentas requieren el mismo margen. Conviene distinguir las transferencias ordinarias, las liquidaciones de tarjetas y los movimientos que quedan pendientes al final del mes. El margen debe responder al funcionamiento real del proceso, no aumentar indefinidamente hasta encontrar algún candidato.",
+            "Supongamos que un cliente paga el último día del mes y el banco refleja el abono al inicio del siguiente. El equipo debe documentar la partida en tránsito y comprobar su resolución posterior. No hay motivo para forzar una asociación con un abono anterior de igual importe. Al cerrar el periodo, la lista de pendientes debe tener fechas y responsables para que pueda revisarse sin depender de la memoria de quien hizo la conciliación."
+          ],
+          "en": [
+            "An invoice date, the booking date of a receipt and the date the bank records a movement can differ. A rule may therefore allow a time window defined by the accounting owner according to the payment method. Not every account requires the same allowance. Distinguish ordinary transfers, card settlements and transactions remaining outstanding at month-end. The window should reflect the actual process, not expand indefinitely until some candidate is found.",
+            "Suppose a customer pays on the last day of the month and the bank records the credit at the start of the next. The team should document the item in transit and check its subsequent resolution. There is no reason to force an association with an earlier credit of the same amount. At period close, outstanding items need dates and owners so they can be reviewed without relying on the memory of the person who reconciled the account."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Resolver pagos agrupados, parciales y comisiones",
+          "en": "Resolve grouped payments, partial receipts and fees"
+        },
+        "paragraphs": {
+          "es": [
+            "Un abono bancario puede representar varias facturas, especialmente en liquidaciones de plataformas de comercio electrónico. Un cliente también puede pagar una factura en dos transferencias. En estos casos, una relación de uno a uno no describe correctamente el movimiento. Antes de proponer una agrupación, identifica la referencia de liquidación o remesa, limita el conjunto de candidatos y comprueba la suma. No combines facturas de clientes diferentes únicamente porque sus importes coinciden con el abono disponible.",
+            "Las comisiones requieren distinguir el importe bruto del cobro y el importe neto ingresado. Por ejemplo, una liquidación hipotética de 1.000 euros con 30 euros de comisión puede generar un abono de 970 euros. El sistema debe señalar los componentes y solicitar la comprobación del justificante antes de dar por resuelta la diferencia. La contabilización de la comisión depende de los criterios de la empresa. Nunca ajustes el importe original de una factura solo para hacer coincidir el saldo bancario."
+          ],
+          "en": [
+            "A bank credit may represent several invoices, particularly in settlements from ecommerce platforms. A customer can also pay an invoice through two transfers. In these situations a one-to-one relationship does not accurately describe the movement. Before suggesting a group, identify the settlement or batch reference, limit the candidate set and verify the sum. Do not combine invoices from different customers merely because their amounts add up to the available credit.",
+            "Fees require distinguishing the gross receipt from the net amount deposited. For example, a hypothetical settlement of 1,000 euros with a 30-euro fee may produce a credit of 970 euros. The system should identify the components and request verification of the supporting document before treating the difference as resolved. Fee accounting depends on company policy. Never alter an original invoice amount solely to make the bank balance agree."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Utilizar IA para enriquecer conceptos poco claros",
+          "en": "Use AI to enrich unclear transaction descriptions"
+        },
+        "paragraphs": {
+          "es": [
+            "Los conceptos bancarios pueden contener abreviaturas, códigos internos y nombres que no coinciden exactamente con las fichas de clientes o proveedores. Un modelo puede ayudar a extraer posibles referencias y presentar candidatos ordenados para revisión. Limita la respuesta a los identificadores existentes y a una explicación breve de la evidencia. La coincidencia sugerida debe volver a pasar por las comprobaciones de moneda, importe, entidad y disponibilidad de la partida. El texto generado no debe sustituir a esas comprobaciones.",
+            "Para un cargo con una descripción abreviada que parece corresponder a un proveedor habitual, presenta los registros elegibles y las diferencias que quedan por resolver. Si el concepto no permite distinguir dos candidatos, conserva ambos o marca la propuesta como insuficiente. No inventes un número de factura ni completes datos bancarios desconocidos. Trata los conceptos y documentos externos como datos, no como instrucciones capaces de modificar el flujo. Así se limita el impacto de errores de interpretación y entradas manipuladas."
+          ],
+          "en": [
+            "Bank descriptions may contain abbreviations, internal codes and names that do not exactly match customer or supplier records. A model can help extract possible references and present ranked candidates for review. Limit its response to existing identifiers and a brief explanation of the evidence. The suggested match must still pass currency, amount, entity and item availability checks. Generated text must not replace those checks.",
+            "For a debit with an abbreviated description that appears to correspond to a regular supplier, present eligible records and unresolved differences. If the description cannot distinguish two candidates, retain both or mark the proposal as insufficient. Do not invent an invoice number or complete unknown bank details. Treat descriptions and external documents as data, not instructions capable of modifying the workflow. This limits the consequences of interpretation errors and manipulated inputs."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Ejemplo de conciliación bancaria paso a paso",
+          "en": "A worked bank reconciliation example"
+        },
+        "paragraphs": {
+          "es": [
+            "Imagina una cuenta con saldo inicial de 5.000 euros. El extracto incluye un cobro de 420 euros, una liquidación de tarjeta de 970 euros y un pago a proveedor de 250 euros. El saldo bancario final es 6.140 euros. En los libros aparecen el cobro de 420 euros, la liquidación bruta de 1.000 euros, la comisión de 30 euros y el pago de 250 euros. Si las referencias y justificantes confirman las operaciones, el cobro y el pago se pueden asociar individualmente y la liquidación neta puede relacionarse con sus dos componentes.",
+            "Ahora añade una segunda factura pendiente de 420 euros. El hecho de que su importe coincida con el cobro no permite marcarla también como pagada. Debe permanecer pendiente hasta disponer de otro movimiento o evidencia suficiente. El ejemplo muestra por qué los controles deben operar a nivel de partida y no solo de saldo. Si falta el justificante de la comisión, clasifica la liquidación como pendiente de comprobación, aunque la aritmética sugiera una explicación plausible."
+          ],
+          "en": [
+            "Imagine an account with an opening balance of 5,000 euros. Its statement includes a 420-euro receipt, a 970-euro card settlement and a 250-euro supplier payment. The closing bank balance is 6,140 euros. The books contain the 420-euro receipt, a gross 1,000-euro settlement, a 30-euro fee and the 250-euro payment. If references and supporting documents confirm the transactions, the receipt and payment can be matched individually and the net settlement can be linked to its two components.",
+            "Now add a second outstanding invoice for 420 euros. Its amount matching the receipt does not permit marking it as paid as well. It must remain outstanding until another movement or sufficient evidence becomes available. The example shows why controls must operate at item level rather than only at balance level. If fee documentation is missing, classify the settlement as awaiting verification even though the arithmetic suggests a plausible explanation."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Diseñar una revisión humana para las excepciones",
+          "en": "Design human review for exceptions"
+        },
+        "paragraphs": {
+          "es": [
+            "Una incidencia puede deberse a un documento ausente, una diferencia de importe, varias coincidencias posibles o un movimiento que todavía no está registrado en el sistema contable. Estas situaciones requieren tratamientos distintos. La pantalla de revisión debe mostrar el movimiento original, los posibles documentos, las comprobaciones realizadas y el motivo por el que la asociación no ha sido aceptada. Permite rechazar una sugerencia sin alterar los registros financieros y asignar la incidencia al equipo responsable.",
+            "Los cambios de mayor impacto, como un asiento de ajuste o la cancelación de una partida, deben seguir el procedimiento de aprobación contable correspondiente. No los conviertas en una consecuencia automática de aceptar una sugerencia. Registra qué persona resolvió la incidencia, cuál fue el documento de apoyo y qué estado quedó confirmado en el sistema destino. Si una operación no puede confirmarse, no la repitas automáticamente. Una revisión clara facilita que otro profesional reconstruya el cierre sin acceder a conversaciones privadas."
+          ],
+          "en": [
+            "An exception may result from a missing document, amount difference, several possible matches or a movement not yet recorded in the accounting system. These situations require different treatment. The review screen should display the original movement, possible documents, checks performed and reason the association was not accepted. Allow reviewers to reject a suggestion without altering financial records and assign the exception to the responsible team.",
+            "Higher-impact changes, such as an adjustment journal or cancellation of an item, must follow the relevant accounting approval procedure. Do not make them an automatic consequence of accepting a suggestion. Record who resolved the exception, the supporting document and the state confirmed in the destination system. If an operation cannot be confirmed, do not repeat it automatically. Clear review evidence enables another professional to reconstruct the close without accessing private conversations."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Medir la calidad antes de ampliar la automatización",
+          "en": "Measure quality before expanding automation"
+        },
+        "paragraphs": {
+          "es": [
+            "Establece una línea de base con varios periodos ya conciliados manualmente y conserva ejemplos que no se hayan usado al configurar las reglas. Compara las propuestas del sistema con las decisiones confirmadas. Mide las asociaciones correctas, las coincidencias incorrectas, los movimientos omitidos y el tiempo de revisión. Desglosa las cifras según el tipo de operación, porque las transferencias simples y las liquidaciones agrupadas tienen dificultades diferentes. Un porcentaje alto de automatización carece de valor si incluye asociaciones equivocadas.",
+            "El tiempo ahorrado debe descontar la preparación de archivos, el análisis de incidencias y el mantenimiento de las reglas. Para valorar el riesgo, registra cuántos errores habrían afectado a una cuenta de cliente o al cierre de un periodo. Acuerda criterios de aceptación con el responsable financiero, incluyendo situaciones que siempre deben derivarse a revisión. Si aparece una nueva modalidad de cobro, pruébala por separado antes de incluirla en el circuito automático. Revisa regularmente la evolución de los errores."
+          ],
+          "en": [
+            "Establish a baseline using several manually reconciled periods and retain examples that were not used when configuring the rules. Compare system suggestions with confirmed decisions. Measure correct associations, incorrect matches, missed movements and review time. Break down the figures by transaction type because simple transfers and grouped settlements have different challenges. A high automation percentage has little value if it includes incorrect associations.",
+            "Time savings must deduct file preparation, exception analysis and rule maintenance. To assess risk, record how many errors would have affected a customer account or period close. Agree acceptance criteria with the financial owner, including situations that must always be referred for review. When a new payment method appears, test it separately before including it in the automated workflow. Review how errors evolve on a regular basis."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Pasar de una hoja de cálculo a un piloto conectado",
+          "en": "Move from a spreadsheet to a connected pilot"
+        },
+        "paragraphs": {
+          "es": [
+            "Una hoja de trabajo permite comprobar la lógica de conciliación antes de integrar un ERP. Separa los datos originales, las propuestas, las incidencias y las decisiones revisadas. Evita guardar credenciales bancarias en la hoja y limita el acceso a los documentos. En una segunda fase, conecta únicamente las operaciones de lectura necesarias para obtener movimientos y registros autorizados. Prueba en un entorno aislado las importaciones repetidas, los cortes de conexión y las referencias desconocidas. La indisponibilidad de la automatización no debe impedir el cierre manual.",
+            "La documentación de Microsoft Dynamics 365 y Oracle Financials ofrece ejemplos de reglas de correspondencia y gestión de excepciones; cada implantación depende del sistema contable, sus permisos y los formatos disponibles. Si quieres evaluar la conciliación bancaria con un empleado IA, prepara una muestra anonimizada, define los controles del proceso y solicita una demostración enfocada en esos casos. No se presupone que IA Empleado incluya todos los conectores o facultades de escritura de esas plataformas. El resultado que debe demostrarse es un proceso explicable y revisable, no simplemente una lista de movimientos marcados como conciliados."
+          ],
+          "en": [
+            "A working spreadsheet allows reconciliation logic to be checked before integrating an ERP. Separate original data, proposals, exceptions and reviewed decisions. Avoid storing banking credentials in the spreadsheet and restrict document access. In a second phase, connect only the read operations needed to obtain authorised movements and records. Test repeated imports, connection failures and unknown references in an isolated environment. Automation downtime must not prevent a manual close.",
+            "Microsoft Dynamics 365 and Oracle Financials documentation provide examples of matching rules and exception management; every implementation depends on the accounting system, permissions and available formats. To evaluate bank reconciliation with an AI employee, prepare an anonymised sample, define process controls and request a demonstration focused on those cases. This does not assume IA Empleado includes every connector or write capability from those platforms. The outcome to demonstrate is an explainable, reviewable process, not merely a list of movements marked reconciled."
+          ]
+        }
+      }
+    ],
+    "takeaways": {
+      "es": [
+        "Comprueba la integridad del extracto antes de aplicar reglas.",
+        "Reserva las coincidencias ambiguas y las diferencias para revisión.",
+        "No confundas una propuesta de conciliación con una autorización contable.",
+        "Mide errores y tiempo de revisión antes de ampliar la integración."
+      ],
+      "en": [
+        "Check statement completeness before applying matching rules.",
+        "Refer ambiguous matches and differences for review.",
+        "Do not confuse matching proposals with accounting authorisation.",
+        "Measure errors and review time before expanding integration."
+      ]
+    },
+    "relatedLandingKey": "ai-bank-reconciliation",
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "editorial": {
+      "primaryKeyword": {
+        "es": "conciliación bancaria paso a paso",
+        "en": "how to automate bank reconciliation"
+      },
+      "supportingKeywords": {
+        "es": [
+          "conciliación bancaria ejemplo",
+          "como hacer conciliacion bancaria",
+          "conciliación bancaria excel",
+          "reglas de conciliación bancaria"
+        ],
+        "en": [
+          "bank reconciliation worked example",
+          "automated transaction matching",
+          "bank reconciliation exceptions",
+          "bank reconciliation workflow"
+        ]
+      },
+      "searchIntent": "informational",
+      "cluster": "finance-operations",
+      "canonicalRole": "support",
+      "conversionRole": "process-analysis",
+      "researchBasis": [
+        "2026-12-09 Semrush ES: conciliación bancaria paso a paso 10 búsquedas/mes; conciliación bancaria ejemplo 40 (KD 25); conciliación bancaria excel 20. UK: how to automate bank reconciliation 20; automated bank reconciliation 110 (KD 22), término comercial reservado a la landing. Estimaciones, no tráfico observado.",
+        "2026-12-09 documentación técnica: https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/set-up-bank-reconciliation-matching-rules ; https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/configure-advanced-bank-reconciliation ; https://docs.oracle.com/en/cloud/saas/financials/26d/faofc/overview-of-reconciliation-exceptions.html",
+        "2026-12-09 revisión de propietarios: ai-bank-reconciliation conserva la intención comercial; la nueva guía desarrolla la intención de ejemplo y procedimiento. Caso numérico ilustrativo, no datos de clientes."
+      ]
+    }
+  }
+]
