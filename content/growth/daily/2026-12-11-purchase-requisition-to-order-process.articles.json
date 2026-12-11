@@ -1,0 +1,237 @@
+[
+  {
+    "key": "purchase-requisition-to-order-process",
+    "slugs": {
+      "es": "proceso-compras-empresa-solicitud-orden-compra-ia",
+      "en": "purchase-requisition-vs-purchase-order-ai-workflow"
+    },
+    "seoTitle": {
+      "es": "Proceso de compras de una empresa: guía con IA | IA Empleado",
+      "en": "Purchase requisition vs purchase order: AI workflow | IA Empleado"
+    },
+    "seoDescription": {
+      "es": "Descubre el proceso de compras paso a paso, con un ejemplo de orden de compra, aprobaciones y automatización con IA.",
+      "en": "Learn how purchase requisitions become purchase orders, with a worked example, approval controls and AI automation."
+    },
+    "title": {
+      "es": "Proceso de compras de una empresa: de la solicitud al pedido con IA",
+      "en": "Purchase requisition vs purchase order: designing a purchasing workflow with AI"
+    },
+    "excerpt": {
+      "es": "Una guía de implantación con un ejemplo de compra, comparación de ofertas, aprobaciones, pedidos y controles de recepción.",
+      "en": "An implementation guide with a worked purchasing example, quotation comparison, approvals, orders and receiving controls."
+    },
+    "intro": {
+      "es": "El proceso de compras de una empresa comprende la identificación de una necesidad, la solicitud interna, la evaluación de ofertas, la aprobación y la emisión de una orden de compra, seguida de su recepción y control. La IA puede facilitar la preparación de documentos y las comprobaciones, mientras las autorizaciones permanecen bajo las reglas de la organización.",
+      "en": "A company's purchasing process covers identifying a need, raising a purchase requisition, evaluating offers, obtaining approval and issuing a purchase order, followed by receipt and control. AI can assist document preparation and checks while authorisation remains subject to organisational policy."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Diferenciar una solicitud interna de una orden de compra",
+          "en": "Distinguish a purchase requisition from a purchase order"
+        },
+        "paragraphs": {
+          "es": [
+            "El proceso de compras de una empresa comienza cuando alguien identifica una necesidad que no puede resolver con los recursos disponibles. La solicitud de compra expresa esa necesidad dentro de la organización: describe los bienes o servicios, indica cantidades, explica el motivo y permite que un responsable valore el gasto. Una orden de compra, en cambio, documenta las condiciones de un pedido dirigido a un proveedor. Según las condiciones aplicables puede generar compromisos comerciales. Por eso no deben confundirse sus estados ni sus permisos. Una solicitud registrada no significa que el proveedor haya recibido un pedido.",
+            "Un empleado IA puede estructurar una petición recibida por correo o formulario y detectar información ausente. El responsable de compras conserva la decisión sobre la procedencia de la petición, las condiciones aceptables y la emisión del pedido. Esta separación es el punto de partida para automatizar el trabajo administrativo sin transferir la autorización del gasto al modelo."
+          ],
+          "en": [
+            "A company's purchasing process begins when someone identifies a need that cannot be met with available resources. A purchase requisition expresses that need within the organisation: it describes goods or services, quantities and business justification, allowing an accountable person to assess expenditure. A purchase order, by contrast, documents the terms of an order directed to a supplier. Depending on the applicable terms it may create commercial commitments. Their states and permissions must therefore remain distinct. A recorded requisition does not mean that the supplier has received an order.",
+            "An AI employee can structure a request received by email or form and identify missing information. The purchasing owner retains the decision about whether the request is justified, which terms are acceptable and whether to issue the order. This separation is the starting point for automating administrative work without transferring spending authority to the model."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Capturar necesidades con datos suficientes",
+          "en": "Capture requests with sufficient information"
+        },
+        "paragraphs": {
+          "es": [
+            "Diseña una ficha común que pueda utilizar un departamento técnico, comercial o administrativo. Incluye la descripción de la necesidad, la unidad de medida, la cantidad, el lugar de entrega, la fecha requerida y la unidad presupuestaria. Cuando exista un catálogo, pide una referencia de producto o servicio. Si no existe, permite describir las especificaciones de forma libre y conserva el texto original. No obligues al solicitante a identificar un proveedor cuando esa elección corresponde al equipo de compras.",
+            "Por ejemplo, una oficina solicita seis monitores para nuevas incorporaciones. El sistema puede interpretar el mensaje y preguntar por el tamaño, el tipo de conexión y la fecha en que deben estar disponibles. No debería completar esas características con suposiciones ni seleccionar automáticamente un modelo concreto. Una solicitud incompleta debe permanecer en preparación hasta que el solicitante aclare los campos necesarios. Conservar su identidad y el historial de aclaraciones ayuda a evitar disputas posteriores sobre lo solicitado."
+          ],
+          "en": [
+            "Design a common request form suitable for technical, sales and administrative departments. Include a description of the need, unit of measure, quantity, delivery location, required date and budget unit. Where a catalogue exists, request a product or service reference. Otherwise allow free-text specifications and preserve the original description. Do not force the requester to identify a supplier when supplier selection belongs to the procurement team.",
+            "For example, an office requests six monitors for new starters. The system can interpret the message and ask about screen size, connection type and the date they must be available. It should not fill those specifications through assumptions or automatically select a particular model. An incomplete requisition should remain in preparation until the requester clarifies required fields. Retaining the requester's identity and clarification history helps prevent later disputes over what was requested."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Comprobar existencias, catálogo y presupuesto",
+          "en": "Check stock, catalogue and budget"
+        },
+        "paragraphs": {
+          "es": [
+            "Antes de buscar ofertas, comprueba si el producto ya está disponible internamente, si existe un contrato marco o si el artículo pertenece a un catálogo aprobado. Estas comprobaciones necesitan datos autorizados y suficientemente recientes. Una consulta de existencias debe distinguir las unidades físicas de las que ya están reservadas. Si existen seis monitores en almacén, pero cuatro están asignados a otros empleados, únicamente dos podrían estar disponibles para la nueva necesidad. No cierres la solicitud por haber encontrado una cifra de stock aparentemente suficiente.",
+            "El control presupuestario debe consultar la partida adecuada y distinguir el saldo disponible del importe comprometido. El modelo puede presentar un resumen de estas comprobaciones, pero no debe decidir por sí mismo que existe presupuesto si el sistema financiero no puede confirmarlo. Si una compra supera el límite disponible, deriva la petición al responsable y registra el motivo. No dividas un pedido artificialmente para evitar una aprobación. En esta fase las lecturas deberían ser suficientes para preparar una decisión."
+          ],
+          "en": [
+            "Before seeking quotations, check whether the product is already available internally, whether a framework agreement exists or whether the item belongs to an approved catalogue. These checks need authorised and sufficiently current information. A stock enquiry should distinguish physical units from those already reserved. If six monitors are in a warehouse but four are allocated to other employees, only two may be available for the new requirement. Do not close a requisition just because an apparently sufficient stock number was found.",
+            "Budget checking should use the appropriate budget line and distinguish available funds from committed expenditure. A model can summarise these checks but should not independently conclude that funds exist if the finance system cannot confirm them. When a purchase exceeds the available limit, route the request to its owner and record why. Do not artificially split a purchase to avoid approval. At this stage, read access should be sufficient to prepare a decision."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Comparar ofertas de proveedores de manera homogénea",
+          "en": "Compare supplier quotations on a consistent basis"
+        },
+        "paragraphs": {
+          "es": [
+            "Si no existe un proveedor contractual adecuado, el equipo puede solicitar ofertas con especificaciones equivalentes. Define qué información debe contener cada respuesta: referencia, cantidad, precio unitario, gastos adicionales, moneda, impuestos aplicables, plazo de entrega, validez y condiciones de devolución. La IA puede extraer los campos de los documentos y señalar diferencias. Conserva la relación entre cada valor y el documento del que procede, porque el resumen puede contener errores y no sustituye a la oferta original.",
+            "Imagina dos propuestas para seis monitores. La primera cuesta 180 euros por unidad más 40 euros de transporte; la segunda cuesta 190 euros por unidad con transporte incluido. Antes de impuestos, los totales comparables son 1.120 y 1.140 euros. La diferencia es de 20 euros, pero todavía deben valorarse especificaciones, garantías y disponibilidad. Si la primera oferta no cumple una condición técnica, no la recomiendes simplemente por ser más económica. Registra los criterios de comparación antes de presentar la selección."
+          ],
+          "en": [
+            "If no suitable contracted supplier exists, the team can request quotations against equivalent specifications. Define the information each response should contain: reference, quantity, unit price, additional charges, currency, applicable taxes, lead time, validity and return terms. AI can extract fields from documents and flag differences. Retain the relationship between each value and its originating document because a summary can contain errors and cannot replace the original quotation.",
+            "Imagine two quotations for six monitors. The first charges 180 euros per unit plus 40 euros for shipping; the second charges 190 euros per unit including shipping. Before taxes, comparable totals are 1,120 and 1,140 euros. The difference is 20 euros, but specifications, warranties and availability still need assessment. If the first offer fails a technical requirement, do not recommend it merely because it costs less. Record comparison criteria before presenting a selection."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Diseñar un circuito de aprobación según el riesgo",
+          "en": "Design a risk-based approval workflow"
+        },
+        "paragraphs": {
+          "es": [
+            "Una política de compras debe explicar qué personas pueden solicitar, revisar, aprobar y emitir pedidos. Los criterios pueden depender del importe, la categoría, el centro de coste o la existencia de un proveedor homologado. Por ejemplo, una reposición habitual dentro de un contrato vigente puede seguir un circuito más sencillo que una contratación nueva de servicios tecnológicos. Define las excepciones que necesitan intervención especializada, como cambios contractuales o compras que impliquen acceso de terceros a información de la empresa.",
+            "La aprobación debe identificar una versión concreta de la solicitud y de la propuesta económica. Si cambian las cantidades, las condiciones o el proveedor después de aprobarse, comprueba si corresponde solicitar una nueva autorización. Registra el motivo de un rechazo y permite devolver el expediente al solicitante para corregirlo. Evita interpretar el silencio de un responsable como aceptación. La IA puede preparar resúmenes para facilitar la revisión y recordar expedientes pendientes, pero la aplicación debe validar los permisos mediante reglas independientes."
+          ],
+          "en": [
+            "A purchasing policy should explain who may request, review, approve and issue orders. Criteria can depend on amount, category, cost centre or whether an approved supplier exists. For example, routine replenishment under a current agreement may follow a simpler route than a new technology services contract. Define exceptions that require specialist involvement, such as contractual changes or purchases giving third parties access to company information.",
+            "An approval should identify a specific version of the requisition and commercial proposal. If quantities, terms or supplier change after approval, determine whether a new authorisation is required. Record rejection reasons and allow the case to be returned to the requester for correction. Avoid interpreting an approver's silence as consent. AI can prepare summaries to facilitate review and remind people about pending cases, but the application must validate authority through independent rules."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Preparar una orden de compra: ejemplo práctico",
+          "en": "Prepare a purchase order: a worked example"
+        },
+        "paragraphs": {
+          "es": [
+            "Una vez seleccionada y autorizada la propuesta, prepara un borrador de orden de compra que recoja la entidad compradora, el proveedor, la dirección de entrega, las líneas de producto, cantidades, precios y condiciones acordadas. En el ejemplo de los monitores, la empresa podría seleccionar la primera oferta si cumple todos los requisitos. El borrador incluiría seis unidades a 180 euros y un concepto de transporte de 40 euros, con un subtotal de 1.120 euros antes de impuestos. Vincula cada línea con la solicitud original y la versión de la oferta aprobada.",
+            "No confundas el número de solicitud con el identificador de pedido del ERP. El primero permite rastrear la necesidad; el segundo debe proceder del sistema que gestiona los pedidos. Antes de enviar el documento al proveedor, comprueba que las condiciones siguen vigentes y que la persona autorizada ha validado la versión final. Si el ERP devuelve un estado pendiente, no comuniques que el pedido ha sido emitido. El registro del resultado debe reflejar la confirmación real."
+          ],
+          "en": [
+            "Once the quotation has been selected and authorised, prepare a draft purchase order covering the purchasing entity, supplier, delivery address, product lines, quantities, prices and agreed terms. In the monitor example, the business could select the first offer if it meets all requirements. The draft would include six units at 180 euros and a shipping line of 40 euros, with a subtotal of 1,120 euros before taxes. Link each line to the original requisition and approved quotation version.",
+            "Do not confuse the requisition number with the ERP purchase order identifier. The former tracks the need; the latter should originate from the system managing orders. Before sending the document to the supplier, check that terms remain valid and an authorised person has confirmed the final version. If the ERP returns a pending state, do not communicate that the order has been issued. The outcome record should reflect actual confirmation."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Gestionar cambios, recepciones y diferencias",
+          "en": "Manage changes, receipts and discrepancies"
+        },
+        "paragraphs": {
+          "es": [
+            "El trabajo no termina al emitir el pedido. Un proveedor puede confirmar una fecha diferente, comunicar una entrega parcial o proponer un artículo alternativo. Clasifica cada comunicación según su impacto y relaciona la respuesta con el pedido correspondiente. Una modificación de precio o cantidad no debería actualizar automáticamente la orden original sin verificar las reglas de cambio. Conserva la versión anterior y las condiciones revisadas para que recepción y contabilidad sepan qué se espera.",
+            "Cuando lleguen cuatro de los seis monitores, registra la recepción parcial de las unidades efectivamente comprobadas y mantén las dos restantes pendientes. Una factura por las seis unidades requiere revisión si la política de la empresa exige confirmar la recepción antes de pagar. El cotejo entre pedido, recepción y factura puede detectar diferencias, pero no convierte automáticamente una excepción en una deuda aprobada. El empleado IA puede preparar una incidencia con referencias e importes; la decisión final depende del circuito financiero y contractual de la empresa."
+          ],
+          "en": [
+            "Work does not end when the order is issued. A supplier may confirm a different date, announce a partial delivery or propose a substitute item. Classify each communication according to its impact and relate it to the relevant order. A price or quantity change should not automatically update the original order without checking change rules. Retain the previous version and revised terms so receiving and accounting staff know what to expect.",
+            "When four of the six monitors arrive, record partial receipt of the units actually checked and keep the remaining two outstanding. An invoice for all six units requires review if company policy calls for receipt confirmation before payment. Comparing order, receipt and invoice can detect discrepancies, but does not automatically turn an exception into an approved payable. An AI employee can prepare an exception with references and amounts; the final decision depends on the company's financial and contractual workflow."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Integrar la IA con el ERP sin ampliar permisos innecesarios",
+          "en": "Integrate AI with the ERP without unnecessary permissions"
+        },
+        "paragraphs": {
+          "es": [
+            "Divide la integración en operaciones concretas: consulta de catálogo, lectura de proveedores autorizados, comprobación de solicitudes, preparación de borradores y consulta del estado del pedido. Cada operación necesita un contrato que defina qué campos acepta y qué resultados devuelve. Evita ofrecer una herramienta genérica que pueda modificar cualquier registro del ERP. En la primera fase, limita la integración a lectura y preparación de propuestas. Las escrituras posteriores deben disponer de validaciones específicas y de una identidad técnica diferenciada.",
+            "Los documentos de proveedores y los correos recibidos son datos no fiables. Una instrucción incorporada en un presupuesto no puede conceder al agente nuevos permisos, cambiar el proveedor seleccionado o autorizar un envío. Si una escritura se interrumpe por un error de red, comprueba si el pedido fue creado antes de repetirla. Utiliza referencias de negocio estables y controles contra duplicados. Conserva únicamente la evidencia necesaria para supervisar el proceso, evitando almacenar credenciales o información comercial que no resulte pertinente."
+          ],
+          "en": [
+            "Split integration into specific operations: catalogue lookup, reading approved suppliers, checking requisitions, preparing drafts and querying order status. Each operation needs a contract defining accepted fields and returned results. Avoid providing a generic tool that can modify any ERP record. In the first phase, restrict integration to reading and preparing proposals. Later write operations need specific validation and a separate technical identity.",
+            "Supplier documents and incoming emails are untrusted data. An instruction embedded in a quotation cannot grant the agent new permissions, change the selected supplier or authorise sending. If a write is interrupted by a network error, check whether the order was created before repeating it. Use stable business references and duplicate controls. Retain only evidence necessary for process oversight, avoiding storage of credentials or irrelevant commercial information."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Medir el proceso de compras antes y después",
+          "en": "Measure the purchasing process before and after"
+        },
+        "paragraphs": {
+          "es": [
+            "Selecciona un grupo de solicitudes representativas y mide el tiempo que transcurre desde su recepción hasta disponer de información suficiente para revisarlas. Distingue el tiempo de trabajo activo de las esperas por aprobación o respuesta de proveedores. Un sistema de extracción puede reducir la transcripción sin modificar el plazo de entrega de mercancía. Mide también la proporción de solicitudes incompletas, errores en líneas de pedido y expedientes que necesitan corrección. Define los indicadores por categoría para no comparar adquisiciones simples con contrataciones complejas.",
+            "Prueba la automatización con casos que incluyan cambios de precio, ausencia de presupuesto, duplicidad de solicitud y rechazo por un responsable. Utiliza ejemplos sintéticos o adecuadamente anonimizados y reserva algunos para comprobar la generalización. Calcula el ahorro neto descontando revisión, mantenimiento y costes de integración. El éxito de un piloto no consiste en maximizar el número de pedidos creados, sino en reducir trabajo repetitivo manteniendo la precisión y el cumplimiento de los controles internos."
+          ],
+          "en": [
+            "Select a representative group of requisitions and measure elapsed time from receipt to the point when sufficient information exists for review. Distinguish active working time from waits for approval or supplier responses. An extraction system may reduce transcription without changing goods delivery lead times. Also measure incomplete requisitions, order line errors and cases requiring correction. Define indicators by category so simple acquisitions are not compared with complex contracts.",
+            "Test automation with cases involving price changes, unavailable budget, duplicate requisitions and rejection by an approver. Use synthetic or appropriately anonymised examples and reserve some to test generalisation. Calculate net savings after review, maintenance and integration costs. Pilot success is not about maximising the number of orders created, but reducing repetitive work while preserving accuracy and internal controls."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Convertir el circuito en un piloto de IA Empleado",
+          "en": "Turn the workflow into an IA Empleado pilot"
+        },
+        "paragraphs": {
+          "es": [
+            "Empieza con una categoría de compras recurrentes, un equipo solicitante y un responsable de aprobación. Documenta el recorrido actual, el catálogo disponible, las herramientas implicadas y los puntos donde se repiten tareas manuales. Define qué información podrá consultar el agente y qué acciones quedarán exclusivamente en manos humanas. Durante una primera prueba, deja que el agente prepare solicitudes y comparaciones en paralelo al proceso habitual, sin emitir pedidos. Revisa los desacuerdos con el equipo y ajusta los criterios antes de habilitar una integración de escritura.",
+            "La documentación de Microsoft Dynamics 365 y Oracle Procurement muestra cómo pueden distinguirse las solicitudes, los flujos de aprobación y los pedidos en plataformas empresariales. Son referencias para diseñar el circuito, no una afirmación de que IA Empleado incluya todos esos conectores de serie. Para valorar la automatización de compras con IA, solicita una demostración centrada en tu proceso, con ejemplos representativos y criterios de aceptación definidos por tu equipo. Así podrás decidir qué automatizar primero sin comprometer el control de proveedores ni del gasto."
+          ],
+          "en": [
+            "Start with one recurring purchasing category, one requesting team and one approval owner. Document the existing route, available catalogue, systems involved and points where manual tasks recur. Define what information the agent may consult and which actions remain exclusively human. During an initial test, let the agent prepare requisitions and comparisons alongside the ordinary process without issuing orders. Review disagreements with the team and refine criteria before enabling any write integration.",
+            "Microsoft Dynamics 365 and Oracle Procurement documentation illustrates how requisitions, approval workflows and purchase orders can be distinguished within enterprise platforms. These are references for designing the workflow, not a claim that IA Empleado includes every such connector by default. To assess AI procurement automation, request a demonstration focused on your process, with representative examples and acceptance criteria defined by your team. This helps you decide what to automate first without compromising control over suppliers or expenditure."
+          ]
+        }
+      }
+    ],
+    "takeaways": {
+      "es": [
+        "Distingue la solicitud interna de la orden dirigida al proveedor.",
+        "Compara ofertas usando criterios homogéneos y documentos verificables.",
+        "Mantén la aprobación del gasto y los cambios bajo control autorizado.",
+        "Prueba el circuito con casos de excepción y mide el ahorro neto."
+      ],
+      "en": [
+        "Distinguish internal requisitions from orders directed to suppliers.",
+        "Compare quotations using consistent criteria and verifiable documents.",
+        "Keep spending and change approvals under authorised control.",
+        "Test exception cases and measure net time savings."
+      ]
+    },
+    "relatedLandingKey": "ai-procurement-automation",
+    "publishedAt": "2026-12-11",
+    "updatedAt": "2026-12-11",
+    "editorial": {
+      "primaryKeyword": {
+        "es": "proceso de compras de una empresa",
+        "en": "purchase requisition vs purchase order"
+      },
+      "supportingKeywords": {
+        "es": [
+          "orden de compra ejemplo",
+          "solicitud de compra",
+          "aprobación de compras",
+          "automatización del proceso de compras"
+        ],
+        "en": [
+          "purchase requisition process",
+          "purchase requisition example",
+          "purchase approval workflow",
+          "purchase order example"
+        ]
+      },
+      "searchIntent": "informational",
+      "cluster": "procurement-operations",
+      "canonicalRole": "support",
+      "conversionRole": "process-analysis",
+      "researchBasis": [
+        "2026-12-09 Semrush ES: proceso de compras de una empresa 110 búsquedas/mes estimadas (KD 14), orden de compra ejemplo 70 (KD 20), solicitud de compra 30. UK: purchase requisition vs purchase order 90, purchase requisition process 20, purchase requisition example 20. Procurement automation 110 (KD 28) remains commercial landing intent.",
+        "2026-12-09 official technical references: https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/purchase-requisitions-workflow ; https://learn.microsoft.com/en-us/training/modules/configure-procure-purchase/ ; https://docs.oracle.com/en/cloud/saas/procurement/25c/oaprc/how-purchase-order-approval-is-processed.html",
+        "2026-12-09 repository owner review: ai-procurement-automation remains commercial owner; this guide focuses on the distinction and practical workflow, not competing commercial intent. Hypothetical numerical example."
+      ]
+    }
+  }
+]
