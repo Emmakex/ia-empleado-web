@@ -1,0 +1,203 @@
+[
+  {
+    "key": "accounts-receivable-management-aging-guide",
+    "slugs": {
+      "es": "gestion-cuentas-por-cobrar-antiguedad-saldos-ia",
+      "en": "accounts-receivable-management-aging-report-ai"
+    },
+    "seoTitle": {
+      "es": "Gestión de cuentas por cobrar: guía práctica con IA | IA Empleado",
+      "en": "Accounts receivable management and aging guide | IA Empleado"
+    },
+    "seoDescription": {
+      "es": "Organiza facturas pendientes, calcula antigüedad de saldos y prepara seguimientos de cobro con IA y revisión humana.",
+      "en": "Organise open invoices, build an aging report and prepare collection follow-ups with AI and human review."
+    },
+    "title": {
+      "es": "Gestión de cuentas por cobrar: antigüedad de saldos y seguimiento con IA",
+      "en": "Accounts receivable management: aging reports and AI-assisted follow-up"
+    },
+    "excerpt": {
+      "es": "Método operativo con un ejemplo de cartera, reglas de vencimiento y controles para evitar reclamar facturas ya pagadas.",
+      "en": "An operational method with a worked portfolio example, due-date rules and controls to avoid chasing already paid invoices."
+    },
+    "intro": {
+      "es": "Gestionar las cuentas por cobrar requiere conocer el saldo abierto, distinguir vencimientos de disputas y asignar cada seguimiento a una persona responsable. Esta guía explica cómo preparar un informe de antigüedad y utilizar IA para organizar tareas y borradores sin delegar decisiones financieras.",
+      "en": "Managing accounts receivable requires knowing the open balance, distinguishing overdue items from disputes and assigning follow-up to an accountable person. This guide explains how to prepare an aging report and use AI to organise tasks and drafts without delegating financial decisions."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Organizar las cuentas por cobrar como un proceso",
+          "en": "Organise accounts receivable as a business process"
+        },
+        "paragraphs": {
+          "es": [
+            "La gestión de cuentas por cobrar empieza cuando una empresa registra un derecho de cobro y termina cuando el importe queda correctamente liquidado o recibe otro tratamiento contable autorizado. Entre esos momentos hay tareas de comprobación, comunicación, seguimiento y resolución de diferencias. Un expediente puede estar pendiente sin estar vencido, y una factura vencida puede encontrarse en disputa. Por eso el objetivo de la automatización no debe ser enviar más mensajes, sino identificar las acciones que corresponden a cada situación. El responsable financiero establece las reglas y conserva la capacidad de detener el circuito. Para empezar, selecciona una cartera empresarial acotada y determina qué información necesita el equipo para revisar cada saldo antes de contactar con el cliente. Un empleado IA puede preparar esa revisión, resumir incidencias y proponer tareas, sin asumir facultades para modificar vencimientos, conceder descuentos o confirmar cobros. El sistema contable continúa siendo la fuente de verdad."
+          ],
+          "en": [
+            "Accounts receivable management begins when a business records an amount owed to it and ends when the amount is correctly settled or receives another authorised accounting treatment. Between these points are verification, communication, follow-up and discrepancy resolution activities. An open item may not yet be overdue, and an overdue invoice may be disputed. Automation should therefore aim to identify the appropriate action for each situation rather than simply send more messages. The finance owner establishes the rules and retains the ability to stop the workflow. Begin by selecting a bounded business customer portfolio and determining what information staff need to review each balance before contacting the customer. An AI employee can prepare that review, summarise exceptions and suggest tasks without taking authority to alter due dates, grant discounts or confirm receipts. The accounting system remains the source of truth for financial balances and settlement status."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Crear un inventario fiable de facturas pendientes",
+          "en": "Build a reliable inventory of open invoices"
+        },
+        "paragraphs": {
+          "es": [
+            "Extrae del sistema contable los identificadores de cliente y factura, la entidad emisora, la moneda, la fecha de vencimiento, el importe original y el saldo abierto. Añade referencias a abonos, pagos parciales y expedientes de reclamación cuando estén disponibles. La fecha de extracción debe quedar visible: una lista preparada el lunes no necesariamente refleja los ingresos del martes. Comprueba los totales con el informe contable correspondiente y conserva los identificadores originales. Si un cliente tiene varias cuentas o sociedades, no agrupes sus saldos únicamente porque sus nombres sean parecidos. Una ficha de CRM puede aportar el interlocutor autorizado, pero no sustituye al registro de la deuda. Distingue los pagos recibidos que todavía no se han aplicado a una factura. Cuando falte evidencia suficiente para interpretar un movimiento, crea una tarea de revisión. No conviertas una ausencia de información en la conclusión de que el cliente no ha pagado."
+          ],
+          "en": [
+            "Extract customer and invoice identifiers, issuing entity, currency, due date, original amount and open balance from the accounting system. Include references to credit notes, partial receipts and dispute cases where available. Make the extraction date visible: a list prepared on Monday may not reflect Tuesday's receipts. Check totals against the appropriate accounting report and preserve original identifiers. If a customer has multiple accounts or legal entities, do not aggregate their balances merely because names look similar. A CRM record can provide an authorised contact but cannot replace the receivables ledger. Distinguish money received but not yet applied to an invoice. When evidence is insufficient to interpret a movement, create a review task. Do not turn missing information into a conclusion that the customer has not paid. This inventory should be sufficiently reliable for a reviewer to locate the source record without searching through unrelated messages."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Preparar un informe de antigüedad de saldos",
+          "en": "Prepare an accounts receivable aging report"
+        },
+        "paragraphs": {
+          "es": [
+            "Define una fecha de referencia y calcula los días transcurridos desde el vencimiento de cada partida. Puedes utilizar intervalos ilustrativos de no vencido, uno a treinta días, treinta y uno a sesenta, sesenta y uno a noventa y más de noventa. Los límites reales deben adaptarse a la política de la empresa y no solaparse. Presenta el saldo pendiente en su intervalo correspondiente, manteniendo separadas las monedas cuando no exista una conversión contable autorizada. Un informe por cliente ayuda a organizar la cartera, mientras el detalle por factura permite investigar el origen de cada total. La antigüedad no debe calcularse a partir de la fecha en que alguien abrió el correo. Si se modificó un vencimiento conforme a un acuerdo autorizado, conserva la referencia al cambio. Un informe útil muestra también las partidas en disputa o pendientes de aplicación, para que el equipo no trate todos los importes atrasados como equivalentes."
+          ],
+          "en": [
+            "Choose a reference date and calculate elapsed days since each item's due date. Illustrative intervals include current, one to thirty days overdue, thirty-one to sixty, sixty-one to ninety and over ninety. Actual boundaries should follow company policy and must not overlap. Present the remaining balance within its relevant interval, keeping currencies separate unless authorised accounting conversion is available. A customer-level report helps organise the portfolio, while invoice-level detail allows the team to investigate the origin of each total. Aging must not be calculated from the date someone opened an email. If a due date was amended under an authorised agreement, retain a reference to that change. A useful report also identifies disputed items and receipts awaiting allocation, so staff do not treat all overdue amounts as equivalent. Retain the report date and selection criteria so another reviewer can reproduce the analysis using the same inputs."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Ejemplo de cartera y prioridades de seguimiento",
+          "en": "Worked example of a receivables portfolio"
+        },
+        "paragraphs": {
+          "es": [
+            "Considera cuatro facturas ficticias expresadas en euros. La primera tiene 600 pendientes y vence dentro de diez días; la segunda tiene 900 pendientes y lleva doce días vencida; la tercera era de 1.500, pero tiene un cobro parcial aplicado de 500 y lleva cuarenta días vencida; la cuarta tiene 800 pendientes y está en disputa desde hace setenta días. El saldo abierto asciende a 3.300 euros y el vencido a 2.700. De ese vencido, 800 corresponden a una disputa que debe analizarse por separado. El importe vencido sin esa disputa es de 1.900 euros. El informe no debe eliminar la cuarta factura del total contable por el hecho de excluirla del circuito de recordatorios. Una propuesta de trabajo podría asignar la segunda y la tercera al equipo de cobros, la cuarta al responsable de resolver la reclamación y la primera a una revisión futura conforme a las condiciones acordadas."
+          ],
+          "en": [
+            "Consider four fictional invoices denominated in euros. The first has 600 outstanding and falls due in ten days; the second has 900 outstanding and is twelve days overdue; the third originally totalled 1,500, has an allocated partial receipt of 500 and is forty days overdue; the fourth has 800 outstanding and has been overdue for seventy days while under dispute. Total open receivables are 3,300 euros, of which 2,700 are overdue. Of that overdue balance, 800 relates to the dispute requiring separate investigation. Overdue amounts excluding that dispute total 1,900 euros. The fourth invoice must not disappear from accounting totals merely because it is excluded from the reminder workflow. A suggested work allocation could assign the second and third invoices to collections staff, the fourth to the dispute owner and the first to a later review in accordance with agreed terms."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Diseñar recordatorios que no contradigan los datos",
+          "en": "Design reminders that do not contradict the records"
+        },
+        "paragraphs": {
+          "es": [
+            "Establece reglas distintas para comunicaciones previas al vencimiento, recordatorios iniciales y seguimientos posteriores. Cada regla necesita una condición de entrada, exclusiones y un intervalo de contacto definido por la empresa. Antes de preparar un mensaje, consulta el saldo actualizado, los pagos pendientes de aplicación, las disputas abiertas y cualquier acuerdo vigente. Si el cliente ya ha comunicado una transferencia, verifica la información antes de enviar otro aviso. Un borrador debe identificar correctamente al destinatario, la factura, el importe y las referencias autorizadas, sin incorporar otras deudas o información de terceros. La IA puede adaptar la claridad del texto al contexto de la conversación, pero no inventar penalizaciones, consecuencias contractuales o plazos. En una primera implantación, deja todos los mensajes como borradores revisables. El responsable debe comprobar la exactitud y el tono, y el sistema registrar únicamente comunicaciones cuyo envío haya sido confirmado."
+          ],
+          "en": [
+            "Establish different rules for pre-due communications, initial reminders and later follow-ups. Each rule needs an entry condition, exclusions and a contact interval defined by the business. Before preparing a message, check the current balance, unapplied receipts, open disputes and any active agreement. If the customer has already reported a transfer, verify the information before sending another notice. A draft must correctly identify the recipient, invoice, amount and authorised references without including unrelated debts or third-party information. AI may improve clarity in the context of a conversation but must not invent penalties, contractual consequences or deadlines. In an initial implementation, keep every message as a reviewable draft. The owner should check accuracy and tone, and the system should record communications only when sending has actually been confirmed. A failed delivery needs its own status rather than being treated as successful customer contact."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Tratar promesas de pago y disputas sin automatismos indebidos",
+          "en": "Handle promises to pay and disputes without inappropriate automation"
+        },
+        "paragraphs": {
+          "es": [
+            "Cuando un cliente indica que pagará en una fecha concreta, registra la comunicación y su alcance según las reglas internas. Una intención expresada por correo no equivale a dinero recibido ni necesariamente modifica las condiciones de la factura. El seguimiento puede generar una tarea para comprobar si se produjo el ingreso, evitando avisos incompatibles con un acuerdo vigente. Si el cliente cuestiona el servicio, el precio o la entrega, identifica la factura afectada y deriva el caso al área que puede resolverlo. No permitas que un clasificador acepte automáticamente una reducción del saldo ni rechace una reclamación. Define los casos que deben quedar temporalmente fuera de recordatorios mientras se investigan. Una disputa resuelta debe contar con evidencia de la decisión y, cuando proceda, el registro contable autorizado. Conserva una fecha de próxima revisión para evitar que las excepciones queden olvidadas fuera del flujo ordinario."
+          ],
+          "en": [
+            "When a customer indicates that payment will be made on a particular date, record the communication and its scope according to internal rules. An intention expressed by email is not money received and does not necessarily amend invoice terms. Follow-up can create a task to check whether the receipt occurred, avoiding notices inconsistent with an active agreement. If a customer disputes the service, price or delivery, identify the affected invoice and route the case to the department able to resolve it. Do not allow a classifier to automatically accept a balance reduction or reject a complaint. Define cases temporarily excluded from reminders during investigation. A resolved dispute requires evidence of the decision and, where appropriate, an authorised accounting record. Retain a next review date to prevent exceptions being forgotten outside the normal workflow. Distinguish the commercial discussion from changes actually posted in the ledger."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Integrar la cartera con CRM, correo y conciliación bancaria",
+          "en": "Integrate the ledger with CRM, email and bank reconciliation"
+        },
+        "paragraphs": {
+          "es": [
+            "Distribuye responsabilidades entre sistemas. La aplicación contable mantiene las facturas y sus saldos; el CRM puede mantener contactos y actividades comerciales; el correo aporta mensajes relacionados con el expediente; el circuito de conciliación comprueba los movimientos y sus asociaciones. Utiliza referencias estables para conectar estos elementos sin copiar todos los documentos a una única herramienta. Un empleado IA puede extraer una referencia de factura de una respuesta y presentar las partidas relacionadas, pero el motor de integración debe validar la entidad y los permisos. Evita interpretar texto de un mensaje externo como una orden que modifica reglas del sistema. Empieza con acceso de lectura y preparación de tareas. Las escrituras deben limitarse a acciones específicas y comprobar si ya se ejecutaron antes de cualquier reintento. Si un sistema no responde, mantén el estado como desconocido y envía el caso a revisión, en lugar de declarar que un pago ha sido aplicado."
+          ],
+          "en": [
+            "Allocate responsibilities across systems. The accounting application holds invoices and balances; the CRM may maintain contacts and commercial activities; email provides messages linked to the case; the reconciliation workflow checks bank movements and their associations. Use stable references to connect these elements without copying every document into a single tool. An AI employee can extract an invoice reference from a reply and present related items, but the integration layer must validate entity and permissions. Avoid interpreting external message text as an instruction that changes system rules. Begin with read access and preparation of tasks. Write operations should be limited to specific actions and checked for prior execution before any retry. If a system does not respond, retain an unknown state and refer the case for review rather than declaring that a payment has been allocated. This separation helps prevent communication history from being mistaken for financial evidence."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Medir vencimientos, errores y esfuerzo operativo",
+          "en": "Measure overdue balances, errors and operational effort"
+        },
+        "paragraphs": {
+          "es": [
+            "Establece una línea de base con el saldo abierto, el vencido por intervalo, las disputas pendientes y el tiempo empleado en preparar seguimientos. El porcentaje de saldo vencido puede calcularse dividiendo el saldo vencido entre el total abierto, siempre que ambos correspondan a la misma fecha, entidad y moneda. En el ejemplo anterior sería aproximadamente el 81,8 por ciento. Esta cifra describe la cartera ficticia, no un indicador de rendimiento de IA Empleado. Mide también cuántas propuestas de recordatorio han sido rechazadas por datos incorrectos, cuántas necesitan cambios y cuánto tarda el equipo en identificar un pago pendiente de aplicación. Los indicadores de cobro dependen además de condiciones comerciales y comportamiento de clientes, por lo que no deben atribuirse automáticamente a la IA. Compara carteras semejantes y utiliza periodos suficientes para observar cambios. El propietario financiero decide qué mejoras son aceptables y qué errores impedirían ampliar la automatización."
+          ],
+          "en": [
+            "Establish a baseline covering open balances, overdue amounts by interval, unresolved disputes and time spent preparing follow-ups. The overdue share can be calculated by dividing overdue balances by total open receivables, provided both relate to the same date, entity and currency. In the previous example it is approximately 81.8 percent. This figure describes the fictional portfolio, not an IA Empleado performance result. Also measure how many reminder proposals are rejected because of incorrect data, how many need changes and how long staff take to identify an unapplied receipt. Collection indicators also depend on commercial terms and customer behaviour, so improvements must not automatically be attributed to AI. Compare similar portfolios and use periods sufficient to observe changes. The finance owner decides what improvements are acceptable and which errors would prevent expansion. Document the measurement definitions so reported improvements remain comparable across subsequent reviews."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Implantar un piloto y comprobar sus límites",
+          "en": "Implement a pilot and validate its boundaries"
+        },
+        "paragraphs": {
+          "es": [
+            "Selecciona un grupo de clientes empresariales y prepara casos sintéticos o adecuadamente anonimizados que representen facturas no vencidas, pagos parciales, duplicados, disputas y acuerdos de pago. Durante la primera fase, el agente propone prioridades, tareas y borradores sin enviar comunicaciones ni realizar cambios contables. Compara los resultados con las decisiones del equipo y revisa especialmente los falsos positivos que podrían llevar a reclamar un importe ya pagado. Define un procedimiento manual de contingencia para cuando el servicio no esté disponible. La documentación de Microsoft Dynamics 365 y Oracle NetSuite muestra ejemplos de análisis por antigüedad y seguimiento de saldos; las capacidades concretas dependen de cada plataforma y sus permisos. Para evaluar la automatización de cuentas por cobrar con IA Empleado, solicita una demostración enfocada en tu circuito, con criterios de aceptación previamente definidos. No presupongas conectores, facultades financieras o ahorros que no se hayan demostrado en el entorno correspondiente."
+          ],
+          "en": [
+            "Select a group of business customers and prepare synthetic or appropriately anonymised cases representing current invoices, partial receipts, duplicates, disputes and payment arrangements. In the first phase, the agent suggests priorities, tasks and drafts without sending communications or making accounting changes. Compare results with staff decisions and pay particular attention to false positives that could lead to requesting money already paid. Define a manual fallback for service outages. Microsoft Dynamics 365 and Oracle NetSuite documentation illustrates aging analysis and balance follow-up; actual capabilities depend on each platform and its permissions. To assess accounts receivable automation with IA Empleado, request a demonstration focused on your workflow, with acceptance criteria agreed in advance. Do not assume connectors, financial authority or savings that have not been demonstrated in the relevant environment. Expansion should follow a documented decision by the accountable finance owner rather than a model recommendation alone."
+          ]
+        }
+      }
+    ],
+    "takeaways": {
+      "es": [
+        "Contrasta los saldos abiertos con el sistema contable.",
+        "Distingue facturas vencidas, disputadas y pagos pendientes de aplicación.",
+        "Verifica la información antes de preparar recordatorios.",
+        "Mide errores de clasificación y esfuerzo de revisión antes de ampliar el piloto."
+      ],
+      "en": [
+        "Reconcile open balances with the accounting system.",
+        "Distinguish overdue invoices, disputes and unapplied receipts.",
+        "Verify information before preparing reminders.",
+        "Measure classification errors and review effort before expanding the pilot."
+      ]
+    },
+    "relatedLandingKey": "ai-accounts-receivable-automation",
+    "publishedAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "editorial": {
+      "primaryKeyword": {
+        "es": "gestión de cuentas por cobrar",
+        "en": "accounts receivable management"
+      },
+      "supportingKeywords": {
+        "es": [
+          "cuentas por cobrar",
+          "antigüedad de saldos",
+          "seguimiento de facturas pendientes",
+          "control de cuentas por cobrar"
+        ],
+        "en": [
+          "accounts receivable process",
+          "accounts receivable aging report",
+          "accounts receivable ageing report",
+          "invoice payment reminder"
+        ]
+      },
+      "searchIntent": "informational",
+      "cluster": "finance-operations",
+      "canonicalRole": "support",
+      "conversionRole": "process-analysis",
+      "researchBasis": [
+        "2026-12-09 Semrush ES: cuentas por cobrar 110 búsquedas mensuales estimadas (KD 50), gestión de cuentas por cobrar 30. UK: accounts receivable management 320 (KD 30), accounts receivable process 140 (KD 30), accounts receivable aging report 70, ageing report 20; accounts receivable automation 210 (KD 28) remains the commercial landing intent. No volume inferred for missing terms.",
+        "2026-12-09 public technical documentation reviewed: https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collections-credit-accounts-receivable ; https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collections-process-automate ; https://docs.oracle.com/en/cloud/saas/netsuite-quickstart/help/article_2026082513.html",
+        "Repository ownership review: ai-accounts-receivable-automation retains commercial intent; new article addresses operational management, aging and follow-up. Fictional numerical example, no verified product performance claim."
+      ]
+    }
+  }
+]
