@@ -76,8 +76,8 @@ if (renderer.includes("translate(calc(")) {
 if (renderer.includes("zIndex:")) {
   throw new Error("Campaign renderer reintroduced z-index, which is unsupported by ImageResponse/Satori");
 }
-if (packageJson.dependencies?.sharp !== "0.35.4") {
-  throw new Error("Campaign media must pin sharp 0.35.4 for deterministic canonical asset rasterization");
+if (packageJson.dependencies?.sharp !== "0.35.6") {
+  throw new Error("Campaign media must pin sharp 0.35.6 for deterministic canonical asset rasterization");
 }
 if (!route.includes('export const runtime = "nodejs"')) {
   throw new Error("Campaign media route must use the Node runtime for Sharp rasterization");
