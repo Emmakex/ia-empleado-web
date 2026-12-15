@@ -157,7 +157,7 @@ jobs:
 
       - name: Upload Lighthouse reports
         if: ${{ always() && steps.profile.outputs.growth != 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: phase8e-lighthouse-reports
           path: .artifacts/lighthouse/
@@ -166,7 +166,7 @@ jobs:
 
       - name: Upload production QA diagnostics
         if: ${{ failure() && steps.profile.outputs.growth != 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: production-playwright-report
           path: |
