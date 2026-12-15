@@ -148,7 +148,7 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.64.1-noble
       options: --ipc=host
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -168,7 +168,12 @@ jobs:
       - name: Verify preinstalled Playwright browser runtime
         run: npx playwright --version
 
+      - name: Build exact candidate for browser QA
+        run: npm run build
+
       - name: Browser UX and accessibility QA shard ${{ matrix.shard }}/3
+        env:
+          IA_QA_PRODUCTION_BUILD: "1"
         run: npm run qa:browser -- --shard=${{ matrix.shard }}/3
 
       - name: Upload Chromium shard diagnostics
