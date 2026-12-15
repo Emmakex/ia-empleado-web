@@ -178,7 +178,7 @@ jobs:
 
       - name: Upload Chromium shard diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-chromium-shard-${{ matrix.shard }}-report
           path: |
@@ -214,7 +214,7 @@ jobs:
 
       - name: Upload Chromium Phase 8G diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-chromium-phase8g-report
           path: |
@@ -248,7 +248,7 @@ jobs:
 
       - name: Upload Firefox diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-firefox-report
           path: |
@@ -287,7 +287,7 @@ jobs:
 
       - name: Upload WebKit diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-webkit-report
           path: |
@@ -321,7 +321,7 @@ jobs:
 
       - name: Upload Edge diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-edge-report
           path: |
