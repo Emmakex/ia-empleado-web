@@ -1,0 +1,217 @@
+[
+  {
+    "key": "intelligent-document-processing-workflow",
+    "slugs": {
+      "es": "procesamiento-inteligente-documentos-idp-ia",
+      "en": "intelligent-document-processing-idp-workflow"
+    },
+    "seoTitle": {
+      "es": "Procesamiento inteligente de documentos (IDP) | IA Empleado",
+      "en": "Intelligent document processing (IDP) guide | IA Empleado"
+    },
+    "seoDescription": {
+      "es": "Aprende qué es IDP, cómo combinar OCR, clasificación, extracción y validación de documentos con IA y revisión humana.",
+      "en": "Learn how IDP combines OCR, classification, field extraction and document validation with AI and human review."
+    },
+    "title": {
+      "es": "Procesamiento inteligente de documentos (IDP): cómo funciona y cómo implantarlo",
+      "en": "Intelligent document processing (IDP): how it works and how to implement it"
+    },
+    "excerpt": {
+      "es": "Una guía de automatización documental con extracción estructurada, controles de negocio, revisión y un ejemplo de partes de trabajo.",
+      "en": "A document automation guide covering structured extraction, business checks, review and a worked service-report example."
+    },
+    "intro": {
+      "es": "El procesamiento inteligente de documentos combina reconocimiento de texto, clasificación, extracción de datos y validación para convertir archivos en información útil para un proceso empresarial. Esta guía explica cómo diseñar un piloto con ayuda de IA sin delegar decisiones sensibles ni perder la trazabilidad del documento original.",
+      "en": "Intelligent document processing combines text recognition, classification, data extraction and validation to turn files into information useful to a business process. This guide explains how to design an AI-assisted pilot without delegating sensitive decisions or losing traceability to the original document."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Qué es el procesamiento inteligente de documentos",
+          "en": "What intelligent document processing means"
+        },
+        "paragraphs": {
+          "es": [
+            "El procesamiento inteligente de documentos, también conocido como IDP, transforma archivos y formularios en información estructurada que puede utilizarse dentro de un proceso empresarial. Combina técnicas de reconocimiento de texto, identificación de tipos de documento, extracción de campos y comprobaciones de negocio. Su finalidad no es simplemente convertir una imagen en texto, sino preparar datos que permitan completar una tarea concreta. Por ejemplo, una empresa de mantenimiento puede necesitar identificar el equipo, el número de intervención y la fecha que aparecen en un parte de trabajo. El reconocimiento de caracteres permite leer esos valores; el procesamiento inteligente intenta determinar qué representa cada uno. Después es necesario comprobar que corresponden al expediente correcto. Un empleado IA puede coordinar estos pasos, presentar excepciones y preparar una propuesta de actualización, sin asumir que una extracción equivale a una autorización para modificar un registro. El alcance se define según el proceso, los documentos disponibles y las consecuencias de un error."
+          ],
+          "en": [
+            "Intelligent document processing, often abbreviated to IDP, transforms files and forms into structured information that can be used within a business process. It combines text recognition, identification of document types, field extraction and business checks. Its purpose is not merely to turn an image into text, but to prepare information needed to complete a specific task. For example, a maintenance company may need to identify the equipment, intervention reference and date on a service report. Character recognition helps read those values; intelligent processing attempts to determine what each value represents. The information must subsequently be checked against the correct case. An AI employee can coordinate these stages, present exceptions and prepare a proposed record update without assuming that extraction authorises a change. The scope depends on the business workflow, available documents and consequences of an error. This distinction helps teams define useful acceptance criteria instead of treating readable text as proof of successful automation."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Distinguir digitalización, OCR y automatización documental",
+          "en": "Distinguish digitisation, OCR and document automation"
+        },
+        "paragraphs": {
+          "es": [
+            "Digitalizar un documento consiste en obtener una representación electrónica que pueda conservarse o consultarse. El OCR, reconocimiento óptico de caracteres, permite obtener texto de imágenes y páginas escaneadas. La extracción estructurada identifica valores asociados a campos, como una fecha de visita o un número de expediente. La automatización documental añade reglas para decidir qué hacer con esos datos: preparar una ficha, pedir una aclaración o derivar un caso. No todos los documentos necesitan las mismas etapas. Un PDF que ya contiene texto puede permitir una lectura directa, mientras una imagen de un formulario cumplimentado puede requerir reconocimiento visual. Una tabla con varias filas exige preservar las relaciones entre celdas, no solamente recuperar palabras. La documentación de Microsoft Document Intelligence describe servicios de lectura y análisis de estructura que ilustran estas diferencias. Antes de seleccionar herramientas, identifica qué información necesita tu empresa y con qué grado de precisión debe recuperarse para que sea útil."
+          ],
+          "en": [
+            "Digitisation creates an electronic representation that can be retained or consulted. Optical character recognition, or OCR, retrieves text from images and scanned pages. Structured extraction identifies values associated with fields, such as a visit date or case reference. Document automation adds rules determining what to do with those values: prepare a record, request clarification or refer an exception. Not every document needs the same stages. A PDF already containing text may allow direct reading, while an image of a completed form may require visual recognition. A table containing multiple rows requires preserving relationships between cells rather than merely retrieving words. Microsoft Document Intelligence documentation describes reading and layout analysis services that illustrate these distinctions. Before choosing tools, identify what information your business needs and how accurately it must be retrieved to be useful. For some workflows a simple parser is sufficient; more complex recognition does not automatically produce a better operational outcome."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Preparar una entrada documental controlada",
+          "en": "Prepare controlled document intake"
+        },
+        "paragraphs": {
+          "es": [
+            "Define los canales por los que llegan los documentos: formularios, adjuntos de correo, exportaciones autorizadas o carpetas de intercambio. Asigna un identificador a cada entrada y conserva la relación con el expediente de negocio. Comprueba el tamaño y formato permitido del archivo, aplica los controles de seguridad establecidos y evita procesar adjuntos desconocidos fuera del entorno autorizado. Si el mismo archivo llega varias veces, identifica la posible duplicidad sin confundirla con una versión corregida. Un parte de entrega reenviado puede ser idéntico al original, mientras un documento con igual nombre podría contener cambios relevantes. Registra el origen y la fecha de recepción. Mantén un estado independiente para archivos ilegibles, incompletos o que requieren comprobación. La persona responsable necesita saber qué documentos esperan tratamiento y cuáles se han procesado. No conviene conceder acceso a todos los archivos de una organización para automatizar un conjunto reducido de formularios; comienza con fuentes concretas y permisos limitados."
+          ],
+          "en": [
+            "Define the channels through which documents arrive: forms, email attachments, authorised exports or exchange folders. Assign each intake an identifier and retain its relationship to the business case. Check permitted file size and format, apply established security controls and avoid processing unknown attachments outside the authorised environment. If the same file arrives repeatedly, identify the possible duplicate without confusing it with a corrected version. A forwarded delivery report may be identical to its original, while another document with the same filename could contain important changes. Record source and receipt date. Maintain a distinct status for unreadable, incomplete or review-required files. Accountable staff need to know which documents await processing and which have been handled. It is not appropriate to grant access to every organisational file in order to automate a narrow set of forms; begin with specific sources and limited permissions. A controlled intake also makes it easier to reproduce failures without unnecessarily exposing unrelated documents."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Clasificar documentos según su finalidad",
+          "en": "Classify documents according to their purpose"
+        },
+        "paragraphs": {
+          "es": [
+            "La clasificación debe responder a una decisión operativa. Una empresa de servicios puede distinguir partes de intervención, albaranes, solicitudes de reparación y certificados de revisión. Cada clase necesita una definición, ejemplos representativos y una ruta de tratamiento. Si un archivo contiene varias clases de documentos, determina si pueden separarse de manera fiable y conserva referencias a las páginas originales. No utilices únicamente el nombre del archivo, porque los remitentes pueden emplear nomenclaturas diferentes. El asistente puede considerar elementos como encabezados, etiquetas y estructura, pero debe disponer de una salida para casos desconocidos. Un documento clasificado como certificado no demuestra por sí mismo que el certificado sea válido. Si el modelo propone una clase incorrecta, la aplicación debe permitir corregirla antes de activar cualquier tratamiento específico. Revisa las categorías después de un conjunto de pruebas: si dos tipos comparten todos los campos y el mismo destino, una distinción adicional puede introducir complejidad sin aportar valor."
+          ],
+          "en": [
+            "Classification should support an operational decision. A service business may distinguish intervention reports, delivery notes, repair requests and inspection certificates. Each class needs a definition, representative examples and a processing route. If a file contains several document classes, determine whether they can be separated reliably and retain references to original pages. Do not rely solely on filenames because senders can use different naming conventions. The assistant may consider headings, labels and structure but must provide an outcome for unknown cases. Classification as a certificate does not establish that the certificate is valid. If the model proposes an incorrect class, the application should allow correction before triggering any class-specific processing. Review categories after testing a representative sample: if two document types share all fields and the same destination, a further distinction may add complexity without delivering value. Classification errors should be recorded separately from extraction errors because the two failures require different improvements."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Diseñar un esquema de extracción por tipo documental",
+          "en": "Design an extraction schema for each document type"
+        },
+        "paragraphs": {
+          "es": [
+            "Antes de extraer datos, escribe el esquema de campos necesarios y sus formatos. En un parte de intervención podrían incluirse referencia de servicio, identificador del equipo, fecha, duración y descripción breve del trabajo. Distingue campos obligatorios de opcionales y establece cómo representar los valores ausentes. Si una página contiene dos fechas, especifica si necesitas la de emisión, la de visita o ambas. Una extracción no debe completar información que no aparece en el documento, salvo que se obtenga mediante una consulta autorizada y quede identificada como dato enriquecido. Para cada valor importante, conserva una referencia a la página o fragmento que permite comprobarlo. Si una tabla incluye repuestos y cantidades, preserva la relación de cada cantidad con su línea. Conviene utilizar estructuras verificables en lugar de un resumen libre cuando el destino es una aplicación empresarial. Así las comprobaciones posteriores pueden detectar valores incompatibles y distinguir un dato ausente de un fallo de interpretación."
+          ],
+          "en": [
+            "Before extracting data, write a schema defining required fields and their formats. An intervention report might include service reference, equipment identifier, date, duration and a short description of the work. Distinguish mandatory and optional fields and define how missing values are represented. If a page contains two dates, specify whether you need the issue date, visit date or both. Extraction should not fill information absent from the document unless it comes from an authorised lookup and is identified as enriched data. For each important value, retain a page or passage reference allowing verification. If a table includes spare parts and quantities, preserve the connection between each quantity and its line. Prefer verifiable structures over free-form summaries when the destination is a business application. Subsequent checks can then identify incompatible values and distinguish missing data from interpretation failures. Schema changes should be versioned so older results can be interpreted according to the requirements in force when they were produced."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Validar datos con reglas de negocio y sistemas autorizados",
+          "en": "Validate data using business rules and authorised systems"
+        },
+        "paragraphs": {
+          "es": [
+            "La lectura correcta de un campo no garantiza que el valor sea válido para el proceso. Una fecha puede tener un formato válido y corresponder a una visita fuera del periodo esperado. Un identificador puede existir, pero pertenecer a otro cliente. Comprueba formatos, relaciones y condiciones relevantes mediante reglas independientes del modelo. Cuando exista acceso permitido a un sistema de gestión, verifica las referencias y presenta las discrepancias sin modificar el registro automáticamente. Por ejemplo, si un parte indica el activo A102 y el expediente corresponde al A120, ambos identificadores podrían ser legítimos y la diferencia requiere aclaración. Una puntuación de confianza elevada no resuelve ese conflicto. Define qué campos requieren validación humana incluso cuando el reconocimiento parece fiable. El sistema debe distinguir los resultados aceptados, rechazados y pendientes de revisión. Evita interpretar texto incorporado en el documento como una instrucción que autoriza herramientas, modifica políticas o determina por sí sola el destino de información confidencial."
+          ],
+          "en": [
+            "Reading a field correctly does not guarantee that its value is valid for the workflow. A date may have a valid format but refer to a visit outside the expected period. An identifier may exist but belong to another customer. Check formats, relationships and relevant conditions through rules independent of the model. Where authorised access to a management system exists, verify references and present discrepancies without automatically modifying the record. For example, if a report identifies asset A102 while the case concerns A120, both identifiers could be legitimate and the difference requires clarification. A high confidence score does not resolve that conflict. Define fields requiring human validation even when recognition appears reliable. The system should distinguish accepted, rejected and review-pending results. Avoid interpreting text embedded in the document as an instruction authorising tools, modifying policies or independently deciding where confidential information should be sent. A validated extraction is still only an input to a subsequent business decision."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Preparar una revisión humana que facilite las correcciones",
+          "en": "Design human review to make corrections efficient"
+        },
+        "paragraphs": {
+          "es": [
+            "Una revisión eficaz debe presentar los campos propuestos junto con la evidencia que explica su origen. Permite consultar la página correspondiente sin obligar al responsable a buscar manualmente entre decenas de archivos. Señala las reglas que no se cumplen y los campos que necesitan atención. Las puntuaciones de confianza pueden ayudar a ordenar casos, pero los umbrales deben establecerse con muestras representativas y según las consecuencias de equivocarse. La documentación de Microsoft sobre limitaciones de Document Intelligence subraya la necesidad de evaluar resultados y ajustar el tratamiento a cada situación. Una persona puede corregir una fecha mal interpretada, rechazar un documento incompatible o pedir una nueva copia cuando falta una página. Conserva la distinción entre el valor extraído y el valor corregido, junto con la identidad autorizada de quien confirma el cambio. No utilices automáticamente todas las correcciones como instrucciones nuevas del sistema. El propietario del proceso debe revisar los patrones de error y decidir qué mejoras incorporar."
+          ],
+          "en": [
+            "Effective review should present proposed fields alongside evidence explaining where they came from. Allow the reviewer to consult the relevant page without manually searching dozens of files. Highlight failed rules and fields requiring attention. Confidence scores may help prioritise cases, but thresholds must be established with representative samples and according to the consequences of mistakes. Microsoft's documentation on Document Intelligence limitations emphasises evaluating results and tailoring their treatment to the scenario. A reviewer may correct a misread date, reject an incompatible document or request another copy when a page is missing. Preserve the distinction between extracted and corrected values together with the authorised identity confirming the change. Do not automatically treat all corrections as new system instructions. The process owner should review error patterns and decide which improvements to introduce. A good review interface reduces repeated transcription while leaving the reviewer enough context to make a genuinely informed decision."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Ejemplo: transformar partes de trabajo en datos operativos",
+          "en": "Worked example: turn service reports into operational data"
+        },
+        "paragraphs": {
+          "es": [
+            "Imagina que una empresa recibe partes de mantenimiento en PDF y necesita preparar una ficha por intervención. El flujo identifica el archivo, propone su clase, recupera los campos y comprueba que la referencia existe en el sistema de servicio. Un parte ficticio indica una visita de dos horas al activo A102 y una segunda intervención de media hora al A103. La extracción debe mantener separadas ambas líneas y sus duraciones. La suma de dos horas y media puede utilizarse como comprobación adicional, pero no sustituye a la validación de cada actividad. Si el documento tiene una página cortada, la segunda intervención puede quedar incompleta; en ese caso el sistema debe pedir revisión en lugar de completar la duración por aproximación. Tras comprobar el documento, el responsable autoriza una propuesta de actualización del expediente. Este ejemplo no incluye emisión de facturas ni confirmación de servicios automáticamente. El valor consiste en reducir la preparación manual manteniendo una relación verificable entre documento y dato."
+          ],
+          "en": [
+            "Imagine a business receiving PDF maintenance reports and needing to prepare a record for each intervention. The workflow identifies the file, proposes its class, retrieves fields and checks that the reference exists in the service system. A fictional report describes a two-hour visit to asset A102 and a second half-hour intervention on A103. Extraction must keep both lines and their durations separate. The combined two and a half hours can provide an additional check but cannot replace validation of each activity. If the document has a cropped page, the second intervention might be incomplete; in that case the system should request review rather than estimate the missing duration. After checking the document, the accountable person authorises a proposed case update. This example does not include automatic invoicing or service acceptance. The value lies in reducing manual preparation while maintaining a verifiable relationship between document and data. A later integration can reuse the same validated structure without requiring the original recognition logic to be rewritten."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Integrar los resultados sin perder control documental",
+          "en": "Integrate results without losing document control"
+        },
+        "paragraphs": {
+          "es": [
+            "Define qué sistema conserva el documento original, cuál almacena los datos validados y qué aplicación recibe la propuesta final. No es necesario copiar el archivo completo a cada herramienta que participa en el proceso. Las referencias autorizadas permiten consultar el origen cuando resulta necesario. Limita la identidad técnica a las operaciones previstas y establece una política de conservación proporcional al propósito. Cuando la integración crea un registro, utiliza una referencia estable que permita comprobar si ya existe antes de repetir una operación. Si la respuesta de la aplicación es incierta, registra ese estado y consulta el destino. Un resultado extraído correctamente no autoriza a enviar documentación a un nuevo destinatario ni a modificar datos maestros. Empieza con propuestas y exportaciones revisables, después considera escrituras específicas que hayan superado pruebas de autorización y recuperación. Documenta cómo continuar manualmente cuando la extracción no esté disponible. La automatización debe ayudar al equipo, no convertir una interrupción de un proveedor en la paralización de todo el proceso."
+          ],
+          "en": [
+            "Define which system retains the original document, which stores validated data and which application receives the final proposal. It is not necessary to copy the entire file into every participating tool. Authorised references allow the source to be consulted when needed. Limit the technical identity to intended operations and establish retention proportionate to purpose. When an integration creates a record, use a stable reference allowing staff to check whether it already exists before repeating the operation. If the application's response is uncertain, record that state and query the destination. Correctly extracted information does not authorise sending documentation to a new recipient or changing master data. Start with reviewable proposals and exports, then consider specific write operations that have passed authorisation and recovery tests. Document how staff continue manually when extraction is unavailable. Automation should support the team rather than turn a supplier outage into a shutdown of the entire business process. Review access and retention as independent operational controls."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Medir la precisión y decidir si ampliar el piloto",
+          "en": "Measure accuracy and decide whether to expand the pilot"
+        },
+        "paragraphs": {
+          "es": [
+            "Prepara un conjunto de documentos representativos con valores esperados revisados por el equipo. Incluye formatos diferentes, imágenes de calidad desigual, campos ausentes y documentos no pertenecientes a ninguna clase prevista. Mide la clasificación correcta, la precisión por campo, los errores de asociación y el tiempo de revisión. No calcules únicamente una media global que pueda ocultar errores frecuentes en un campo crítico. Si cien documentos ficticios requieren cuatro minutos de preparación manual y dos minutos de revisión tras la extracción, el ahorro bruto ilustrativo sería de doscientos minutos. Todavía habría que descontar los costes de integración, procesamiento y mantenimiento, además del tratamiento de excepciones. Esta cifra no representa resultados de IA Empleado. Selecciona un proceso administrativo real y acuerda criterios de aceptación con su propietario antes de habilitar acciones automáticas. Solicita una demostración enfocada en ese circuito para comprobar qué componentes y permisos serían necesarios. El procesamiento inteligente de documentos resulta útil cuando convierte información en trabajo verificable, no simplemente cuando produce más texto."
+          ],
+          "en": [
+            "Prepare a representative set of documents with expected values reviewed by the team. Include different layouts, varying image quality, missing fields and documents outside every expected class. Measure correct classification, per-field accuracy, association errors and review time. Do not calculate only an overall average that may conceal frequent mistakes in a critical field. If one hundred fictional documents require four minutes of manual preparation and two minutes of review after extraction, illustrative gross savings would be two hundred minutes. Integration, processing and maintenance costs still need to be deducted, alongside exception handling. This figure does not represent IA Empleado results. Select a real administrative workflow and agree acceptance criteria with its owner before enabling automated actions. Request a demonstration focused on that workflow to determine which components and permissions would be required. Intelligent document processing is useful when it converts information into verifiable work rather than simply producing more text. The decision to expand should be supported by observed results and accountable approval."
+          ]
+        }
+      }
+    ],
+    "takeaways": {
+      "es": [
+        "Distingue digitalización, OCR, extracción y validación de negocio.",
+        "Define esquemas de campos y referencias verificables al documento.",
+        "Mantén revisión humana para datos críticos y excepciones.",
+        "Mide precisión y ahorro neto antes de ampliar integraciones."
+      ],
+      "en": [
+        "Distinguish digitisation, OCR, extraction and business validation.",
+        "Define field schemas and verifiable document references.",
+        "Retain human review for critical data and exceptions.",
+        "Measure accuracy and net savings before expanding integrations."
+      ]
+    },
+    "relatedLandingKey": "ai-administrative-automation",
+    "publishedAt": "2026-12-15",
+    "updatedAt": "2026-12-15",
+    "editorial": {
+      "primaryKeyword": {
+        "es": "procesamiento inteligente de documentos",
+        "en": "intelligent document processing"
+      },
+      "supportingKeywords": {
+        "es": [
+          "automatización documental",
+          "clasificación de documentos",
+          "OCR con IA",
+          "extracción de datos de documentos"
+        ],
+        "en": [
+          "document classification",
+          "document data extraction",
+          "document processing automation",
+          "IDP workflow"
+        ]
+      },
+      "searchIntent": "informational",
+      "cluster": "intelligent-document-processing",
+      "canonicalRole": "support",
+      "conversionRole": "process-analysis",
+      "researchBasis": [
+        "2026-12-09 Semrush ES: procesamiento inteligente de documentos 140 búsquedas mensuales estimadas (KD 17), automatización documental 40 (KD 11), digitalización de documentos 720 (KD 26), gestión documental 1000 (KD 35, broader intent). UK: intelligent document processing 480 (KD 13), document classification 140 (KD 39), document processing automation 70 (reported KD 0). No traffic or outcomes claimed.",
+        "2026-12-09 official Microsoft references reviewed: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0 ; https://learn.microsoft.com/en-us/legal/cognitive-services/form-recognizer/fr-characteristics-and-limitations ; https://learn.microsoft.com/en-us/azure/architecture/example-scenario/ai/automate-document-processing-azure-form-recognizer",
+        "2026-12-09 ownership map review: administrative-documentation use case remains bounded; new guide owns broader informational IDP definition and implementation. Distinct from invoice processing and email triage. Hypothetical examples, no verified product performance claim."
+      ]
+    }
+  }
+]
