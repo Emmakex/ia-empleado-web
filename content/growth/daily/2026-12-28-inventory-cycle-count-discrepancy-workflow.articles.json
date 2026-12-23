@@ -1,0 +1,215 @@
+[
+  {
+    "key": "inventory-cycle-count-discrepancy-workflow",
+    "slugs": {
+      "es": "inventario-ciclico-diferencias-stock-ia",
+      "en": "inventory-cycle-count-discrepancy-workflow-ai"
+    },
+    "seoTitle": {
+      "es": "Inventario cíclico: investigar diferencias de stock con IA",
+      "en": "Cycle counting: investigate inventory discrepancies with AI"
+    },
+    "seoDescription": {
+      "es": "Diseña recuentos cíclicos, investiga diferencias de existencias y prepara ajustes en ERP con trazabilidad y autorización.",
+      "en": "Design cycle counts, investigate stock discrepancies and prepare ERP adjustments with traceability and authorisation."
+    },
+    "title": {
+      "es": "Inventario cíclico: cómo detectar y resolver diferencias de stock con ayuda de IA",
+      "en": "Inventory cycle counting: how to detect and reconcile discrepancies with AI"
+    },
+    "excerpt": {
+      "es": "Un método práctico para comparar recuentos y existencias del ERP sin modificar saldos sin autorización.",
+      "en": "A practical method for comparing physical counts and ERP records without unauthorised stock changes."
+    },
+    "intro": {
+      "es": "El recuento cíclico convierte la precisión del inventario en una actividad continua. Aprende a seleccionar posiciones, comparar datos equivalentes, investigar diferencias y autorizar ajustes con un flujo verificable.",
+      "en": "Cycle counting makes inventory accuracy an ongoing activity. Learn to select positions, compare equivalent information, investigate differences and authorise adjustments through a verifiable process."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Qué es el inventario cíclico y para qué se utiliza",
+          "en": "What cycle counting is and why it is used"
+        },
+        "paragraphs": {
+          "es": [
+            "El inventario cíclico es un método de comprobación periódica de una parte de las existencias. Permite contrastar unidades registradas en el sistema y unidades realmente contadas en ubicaciones o grupos de productos seleccionados, sin exigir un inventario general cada vez. Su finalidad es detectar diferencias, comprender sus causas y corregir los registros cuando las personas responsables lo autorizan. Una diferencia no siempre equivale a pérdida física: puede deberse a movimientos pendientes, errores de unidad de medida o ubicaciones incorrectas. Un empleado IA podría ayudar a preparar listas de trabajo y ordenar evidencias de discrepancias. La comprobación física y la aprobación de ajustes deben conservar la autoridad de los equipos responsables."
+          ],
+          "en": [
+            "Cycle counting periodically checks a subset of inventory. It compares quantities recorded in the system with quantities actually counted at selected locations or product groups, without requiring a complete physical inventory every time. Its purpose is to detect discrepancies, understand their causes and correct records when responsible personnel authorise changes. A quantity difference does not necessarily mean physical loss: outstanding movements, mismatched units of measure or incorrect locations may account for it. An AI employee could help prepare work lists and organise evidence about variances. Physical verification and adjustment approval must remain under the control of responsible teams. Define what the count measures before implementing automated support."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Elegir qué contar y con qué frecuencia",
+          "en": "Choose what to count and how often"
+        },
+        "paragraphs": {
+          "es": [
+            "Organiza los recuentos en función de factores operativos como valor, rotación, historial de diferencias y criticidad para el abastecimiento. Una clasificación ABC puede orientar el diseño, pero no es una obligación universal ni un sustituto de analizar movimientos y capacidad. Evalúa también productos con muchas ubicaciones, unidades de medida especiales o números de lote. El calendario de conteo debe coordinarse con las tareas de preparación y recepción para evitar interferencias que aumenten el error. Documenta qué responsable aprueba el plan, quién realiza el conteo y quién revisa diferencias. Si se introduce una recomendación generada por IA, muestra las razones verificables que la sustentan para que el responsable de almacén pueda modificarla."
+          ],
+          "en": [
+            "Organise counting according to operational factors such as value, movement frequency, discrepancy history and importance to supply continuity. An ABC classification may inform the design but is neither universally required nor a substitute for assessing movements and team capacity. Consider products spread across locations, special units of measure and batch identifiers. The count schedule should coordinate with picking and receiving tasks to avoid interference that introduces more errors. Document who approves the plan, who performs the count and who reviews differences. If an AI-generated recommendation is introduced, display the verifiable reasons supporting it so the warehouse manager can amend the proposal. Treat the schedule as operational work, not an unrestricted autonomous decision."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Definir la referencia de stock y el momento de corte",
+          "en": "Define the stock reference and comparison time"
+        },
+        "paragraphs": {
+          "es": [
+            "Antes de comparar cantidades, especifica el alcance: almacén, zona, ubicación, SKU, lote, estado de stock y unidad de medida. Dos cantidades solo son comparables si representan la misma entidad y el mismo momento. El sistema puede mostrar movimientos durante el recuento, lo que exige coordinar cómo se registran o reconstruyen esos movimientos. Diferencia unidades disponibles, reservadas, dañadas o en tránsito según las definiciones del negocio. Un asistente puede consultar datos autorizados y preparar la referencia de comparación, indicando la fecha y versión. No debe inferir el saldo correcto sumando cantidades de sistemas con significados diferentes. Si no puede obtener una referencia fiable, marca el recuento pendiente de conciliación en lugar de recomendar un ajuste."
+          ],
+          "en": [
+            "Before comparing quantities, define the scope: warehouse, zone, location, SKU, batch, inventory status and unit of measure. Two quantities are comparable only if they represent the same entity and point in time. Movements may occur during a count, so coordinate how these events are recorded or reconstructed. Distinguish available, reserved, damaged and in-transit items according to the organisation's definitions. An assistant can retrieve authorised information and prepare the comparison reference with its timestamp and version. It must not infer the correct balance by adding quantities from systems with different meanings. If a reliable reference cannot be obtained, mark the count as awaiting reconciliation rather than recommending an adjustment."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Registrar el resultado físico sin sugerir la respuesta",
+          "en": "Record physical counts without suggesting the answer"
+        },
+        "paragraphs": {
+          "es": [
+            "Las instrucciones para el personal deberían identificar qué se cuenta y cómo registrar las unidades observadas. En determinados procedimientos se utiliza un recuento ciego, en el que el contador no recibe de antemano la cantidad esperada, para reducir sesgos de confirmación. El equipo decide si ese método es adecuado y cómo gestiona un segundo recuento. El resultado físico debe conservar el identificador de tarea, operador, ubicación, fecha y unidad. Si se utiliza una aplicación móvil o escáner, prueba qué ocurre con identificadores erróneos, falta de conexión o envíos repetidos. Una fotografía puede ayudar a documentar una situación, pero no debe sustituir la verificación física cuando esta sea necesaria. Conserva los permisos correspondientes."
+          ],
+          "en": [
+            "Counting instructions should identify what must be counted and how to record observed quantities. Some workflows use a blind count, in which the counter is not shown the expected quantity beforehand, to reduce confirmation bias. the team decides whether that method is suitable and how recounts will be managed. Physical results should retain the task reference, operator, location, timestamp and unit of measure. When using a mobile application or scanner, test incorrect identifiers, lost connectivity and repeated submissions. A photograph may help document circumstances, but it should not substitute for physical verification where required. Preserve applicable permissions and record whether a count was completed or remains partial."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Investigar la diferencia antes de corregirla",
+          "en": "Investigate discrepancies before correcting them"
+        },
+        "paragraphs": {
+          "es": [
+            "Una investigación útil describe la cantidad de referencia, el conteo real, la diferencia y el conjunto de movimientos relacionados. Comprueba recepciones sin registrar, transferencias, devoluciones, pedidos en preparación, conversiones de unidad y eventos duplicados. Si existe una diferencia de cinco unidades, el resultado no explica por sí mismo su causa. La IA puede ayudar a resumir las transacciones autorizadas y plantear hipótesis que se deben verificar. Distingue hipótesis, evidencia y decisión; presenta los enlaces o referencias pertinentes. Si hay un movimiento reciente que todavía no se ha procesado, espera la confirmación del responsable antes de ajustar otra vez el stock. El proceso debe evitar corregir dos veces la misma situación bajo identificadores distintos."
+          ],
+          "en": [
+            "A useful investigation describes the reference quantity, physical count, difference and associated movement records. Check outstanding receipts, transfers, returns, orders under preparation, unit conversions and duplicate events. A difference of five units does not explain its cause on its own. AI can summarise authorised transactions and propose hypotheses that need verification. Distinguish hypothesis, evidence and decision, providing the relevant links or references. If a recent movement has not yet been processed, wait for the responsible person's confirmation before adjusting stock again. The process should avoid correcting the same discrepancy twice under different references. Document unresolved causes explicitly rather than attributing differences automatically to a person or location."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Autorizar ajustes con alcance delimitado",
+          "en": "Authorise adjustments within a defined scope"
+        },
+        "paragraphs": {
+          "es": [
+            "El recuento no debería enviar automáticamente cambios al ERP sin comprobar las reglas del negocio. Determina quién puede aprobar ajustes y cuándo se requiere otra revisión, por ejemplo por importe, categoría, reincidencia o impacto operativo. El servicio de escritura comprueba que la solicitud coincide con el expediente aprobado, mantiene las cantidades revisadas y apunta al almacén y ubicación correctos. Si el stock cambió desde la aprobación, revalida el contexto en lugar de aplicar una modificación desfasada. Conserva el identificador de la operación y la respuesta real del sistema. La repercusión contable debe seguir los controles correspondientes de la organización. La IA puede preparar una propuesta y su evidencia, pero no debe actuar como autoridad financiera o modificar existencias sin permiso."
+          ],
+          "en": [
+            "A count should not automatically send changes to an ERP without checking business rules. Determine who may approve adjustments and when further review is required, for example due to value, category, repeated discrepancies or operational impact. The writing service checks that the request matches the approved case, preserves reviewed quantities and targets the correct warehouse and location. If stock changed after approval, revalidate the context instead of applying an outdated modification. Retain the operation identifier and the system's actual response. Accounting consequences should follow the organisation's applicable controls. AI may prepare a proposal and its evidence, but must not assume financial authority or modify inventory without permission. Separate adjustment authorisation from physical count completion."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Ejemplo: una diferencia entre ubicaciones",
+          "en": "Example: a discrepancy across locations"
+        },
+        "paragraphs": {
+          "es": [
+            "Imagina un almacén ficticio de componentes que tiene 40 unidades registradas en una ubicación, pero cuenta 36. En una segunda ubicación cercana aparecen cuatro unidades adicionales del mismo SKU. El asistente revisa el historial autorizado y descubre una transferencia pendiente de confirmación. Prepara un resumen de ambos conteos, la transferencia y los movimientos posteriores, sin concluir que las cuatro unidades sean necesariamente las mismas. El responsable comprueba referencias y lote, confirma la situación y decide qué operación debe completarse. Si procede registrar la transferencia, usa su identificador existente en lugar de crear dos ajustes independientes. Después se verifica el saldo en ambas ubicaciones. El ejemplo ilustra la investigación y no representa un resultado medido de IA Empleado."
+          ],
+          "en": [
+            "Imagine a fictional components warehouse with 40 units registered at one location but 36 physically counted. Four additional units of the same SKU appear at a nearby location. The assistant checks authorised history and identifies a transfer still awaiting confirmation. It prepares a summary of both counts, the transfer and later movements without concluding that the four units are necessarily identical. The warehouse manager checks references and batch information, confirms the situation and determines which operation must be completed. If the transfer needs recording, use its existing reference instead of creating two unrelated adjustments. Afterwards, verify balances at both locations. This example illustrates an investigative workflow, not a measured IA Empleado outcome."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Organizar excepciones, reintentos y trazabilidad",
+          "en": "Organise exceptions, retries and auditability"
+        },
+        "paragraphs": {
+          "es": [
+            "Una diferencia puede quedar pendiente por causa desconocida, recuento incompleto, producto no identificado, movimiento conflictivo o fallo del integrador. Clasifica cada situación con dueño y siguiente tarea. Si un sistema devuelve un error después de recibir una solicitud de ajuste, no hay garantía de que la operación no se haya producido. Consulta su identificador o el historial antes de reintentar mediante una operación idempotente. Conserva los resultados de la comprobación y el motivo de cada acción. Define qué debe hacer el asistente ante información incompleta: marcar bloqueo, preparar un recuento o escalar, dentro de su autoridad. Un panel puede mostrar diferencias pendientes por antigüedad y tipo sin presentar como finales propuestas que todavía no han sido confirmadas."
+          ],
+          "en": [
+            "A discrepancy may remain open because its cause is unknown, the count is incomplete, a product is unidentified, a movement conflicts or integration fails. Classify each situation with an owner and next action. If a system reports an error after receiving an adjustment request, it does not guarantee that the operation was never performed. Query its identifier or history before retrying through an idempotent operation. Retain the verification outcome and the reason for each action. Define what the assistant does when information is incomplete: flag a blockage, prepare a recount or escalate within its authority. A dashboard can display outstanding differences by age and type without representing unconfirmed proposals as final outcomes."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Medir exactitud, cobertura y causas recurrentes",
+          "en": "Measure accuracy, coverage and recurring causes"
+        },
+        "paragraphs": {
+          "es": [
+            "Define cómo se calcula la exactitud: puedes medir la proporción de las posiciones contadas sin diferencia dentro de un criterio explícito, además de sumar diferencias absolutas por unidad comparable. No agregues productos con unidades heterogéneas como si las cantidades fueran equivalentes. Registra el porcentaje de posiciones planificadas que se han contado, el tiempo de investigación y el número de casos reabiertos. Separa los ajustes aprobados de diferencias todavía pendientes. Si una categoría presenta incidencias frecuentes, analiza su proceso de recepción, ubicación o preparación para prevenir errores futuros. Un piloto con IA debe comparar resultados con una muestra revisada por el equipo, incluyendo esfuerzo de revisión y comprobación. No conviertas una previsión de ahorro en rendimiento observado."
+          ],
+          "en": [
+            "Define how accuracy is calculated: you might measure the share of counted positions without a discrepancy under an explicit criterion, alongside absolute differences in comparable units. Do not aggregate unrelated products with different units as though their quantities are equivalent. Record the proportion of scheduled positions that were counted, investigation duration and reopened cases. Separate approved adjustments from outstanding discrepancies. If a category repeatedly shows differences, analyse its receiving, storage or picking process to prevent future errors. An AI pilot should compare outcomes against a team-reviewed sample including review and verification effort. Do not turn a forecast of savings into observed performance. Measure changes using consistent definitions across periods and operational locations."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Implantar asistencia IA sin comprometer el inventario real",
+          "en": "Implement AI assistance without compromising live inventory"
+        },
+        "paragraphs": {
+          "es": [
+            "Elige primero un almacén o grupo de productos y documenta el flujo actual. Prepara pruebas con unidades correctas, diferencias por transferencia, productos con lotes, movimientos concurrentes, duplicación de eventos y fallos de escritura. Empieza por consultas de lectura acotadas y propuestas revisadas; no abras permisos generales del ERP para acelerar el piloto. Valida que el asistente distingue datos físicos, referencias de sistema, hipótesis y resultados de ejecución. Si el proceso supera las pruebas, el negocio puede estudiar tareas de menor riesgo bajo políticas explícitas. El contenido de automatización ERP de IA Empleado ofrece un contexto para evaluar esta coordinación; solicita una demo con datos sintéticos, reglas de recuento y casos de excepción para contrastar qué capacidades pueden configurarse."
+          ],
+          "en": [
+            "Choose one warehouse or product group first and document the current workflow. Prepare tests for matching quantities, transfer-related variances, batched products, concurrent movements, duplicate events and write failures. Start with constrained read operations and reviewed proposals; do not grant broad ERP permissions to accelerate a pilot. Verify that the assistant distinguishes physical observations, system references, hypotheses and execution outcomes. If the process passes its tests, the business can evaluate lower-risk tasks under explicit policies. IA Empleado's ERP automation material provides context for exploring this coordination; request a demonstration using synthetic data, counting rules and exception cases to assess which capabilities can be configured. Agree how to stop or recover the workflow before permitting live adjustments."
+          ]
+        }
+      }
+    ],
+    "takeaways": {
+      "es": [
+        "Comparar el mismo SKU, ubicación, unidad y momento.",
+        "Investigar movimientos antes de autorizar un ajuste.",
+        "Verificar cada operación y medir exactitud junto con cobertura."
+      ],
+      "en": [
+        "Compare the same SKU, location, unit and time.",
+        "Investigate movements before authorising an adjustment.",
+        "Verify each operation and measure accuracy alongside coverage."
+      ]
+    },
+    "relatedLandingKey": "ai-erp-automation",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "editorial": {
+      "primaryKeyword": {
+        "es": "inventario cíclico",
+        "en": "cycle counting"
+      },
+      "supportingKeywords": {
+        "es": [
+          "recuento cíclico de inventario",
+          "diferencias de stock",
+          "conciliación de inventario",
+          "ajustes de existencias ERP"
+        ],
+        "en": [
+          "inventory discrepancy",
+          "cycle count variance",
+          "inventory accuracy",
+          "stock reconciliation"
+        ]
+      },
+      "searchIntent": "informational",
+      "cluster": "inventory-control-operations",
+      "canonicalRole": "support",
+      "conversionRole": "education",
+      "researchBasis": [
+        "2026-12-23 Semrush ES: inventario cíclico 30 búsquedas mensuales estimadas, KD reportado 0; UK cycle counting 140, KD 35 and inventory discrepancy 30, KD reported 0. No actual traffic claimed.",
+        "2026-12-23 Microsoft Learn: https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/tasks/define-cycle-counting and https://learn.microsoft.com/en-us/dynamics-gp/distribution/inventory . Generic method; no claim of built-in Microsoft integration.",
+        "2026-12-23 canonical inventory review: distinct from current broad ERP and ecommerce operations guides; targets physical count comparison and discrepancy workflow, not general ERP integration. Hypothetical example."
+      ]
+    }
+  }
+]
