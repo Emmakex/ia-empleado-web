@@ -1,0 +1,215 @@
+[
+  {
+    "key": "crm-data-cleansing-duplicate-records",
+    "slugs": {
+      "es": "limpieza-datos-crm-detectar-duplicados-ia",
+      "en": "crm-data-cleansing-duplicate-records-ai"
+    },
+    "seoTitle": {
+      "es": "Limpieza de datos CRM: detectar duplicados con IA",
+      "en": "CRM data cleansing: duplicate detection with AI"
+    },
+    "seoDescription": {
+      "es": "Detecta posibles duplicados, prepara revisiones y conserva el historial comercial con un flujo de limpieza de CRM controlado.",
+      "en": "Find potential duplicates, prepare reviews and preserve relationship history with a governed CRM data cleansing workflow."
+    },
+    "title": {
+      "es": "Limpieza de datos CRM: cómo detectar y revisar duplicados con ayuda de IA",
+      "en": "CRM data cleansing: how to identify and review duplicates with AI"
+    },
+    "excerpt": {
+      "es": "Un proceso para identificar registros duplicados sin sacrificar la integridad del historial comercial.",
+      "en": "A process for identifying duplicate records without sacrificing the integrity of relationship history."
+    },
+    "intro": {
+      "es": "La calidad de datos del CRM depende de decisiones explícitas sobre identidad, fuentes y responsabilidad. Aprende a separar detección, revisión y cambios de registros, y a prevenir que los canales vuelvan a generar duplicados.",
+      "en": "CRM data quality relies on explicit decisions about identity, sources and ownership. Learn to separate detection, review and record changes, and prevent duplicates from recurring across ingestion channels."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Qué significa limpiar los datos de un CRM",
+          "en": "What CRM data cleansing means"
+        },
+        "paragraphs": {
+          "es": [
+            "La limpieza de datos en un CRM consiste en corregir información incoherente, identificar registros incompletos y localizar posibles duplicados sin perder el contexto comercial acumulado. Es distinta de enriquecer contactos: añadir información externa a una ficha incorrecta puede agravar el problema. Antes de empezar, identifica qué objetos vas a revisar, por ejemplo empresas, contactos y oportunidades, y qué campos deben ser fiables para cada tarea. Los duplicados pueden afectar a asignaciones, informes, comunicaciones y seguimiento. Sin embargo, no todas las coincidencias implican que dos fichas correspondan a una única persona u organización. Un empleado IA puede ayudar a preparar evidencias de coincidencia, sin asumir la autoridad para fusionar o borrar información de clientes."
+          ],
+          "en": [
+            "CRM data cleansing means correcting inconsistent information, identifying incomplete records and finding potential duplicates without destroying accumulated commercial context. It differs from contact enrichment: adding external information to an incorrect record may worsen the problem. Before starting, identify the entities under review, such as accounts, contacts and opportunities, and the fields that must be reliable for each task. Duplicate records can affect assignments, reporting, communications and follow-up. However, not every apparent match means that two records refer to one person or organisation. An AI employee can assist in preparing evidence of matches, without assuming authority to merge or delete customer information. Define the scope with the CRM owner before processing any record."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Definir una unidad de identidad antes de buscar coincidencias",
+          "en": "Define identity before searching for matches"
+        },
+        "paragraphs": {
+          "es": [
+            "Una cuenta empresarial puede representar una entidad jurídica, una sede, una marca o una agrupación comercial, según cómo se diseñe el CRM. Un contacto puede aparecer en varias relaciones con distintas empresas. Si el equipo no tiene claros estos conceptos, ni el algoritmo más preciso sabrá qué considerar duplicado. Escribe ejemplos de casos permitidos: dos sedes de una empresa, una persona que cambia de organización, una dirección compartida por un grupo o varias oportunidades distintas relacionadas con una cuenta. Especifica el identificador de referencia de cada objeto y quién puede cambiarlo. Si hace falta reconstruir una jerarquía, trata esa actividad como una propuesta de estructura, no como una simple operación de deduplicación."
+          ],
+          "en": [
+            "A business account might represent a legal entity, a location, a brand or a commercial grouping, depending on how the CRM is designed. A contact may appear in several relationships with different companies. If the team has not defined these concepts, a sophisticated matching algorithm cannot determine what constitutes a duplicate. Write examples of legitimate separate records: two sites for one enterprise, a person moving to a different organisation, a shared address within a group or multiple opportunities for one account. Specify the reference identifier of every object and who can change it. If hierarchy reconstruction is required, handle it as a structural proposal rather than an ordinary deduplication operation."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Normalizar campos conservando el dato original",
+          "en": "Normalise fields while preserving source values"
+        },
+        "paragraphs": {
+          "es": [
+            "Para detectar coincidencias, crea representaciones comparables de los campos autorizados sin modificar la información original. Por ejemplo, identifica diferencias de espacios, mayúsculas y formatos de contacto. No suprimas todos los sufijos o segmentos de nombres empresariales sin evaluar su significado. Dos valores similares pueden pertenecer a entidades distintas. Mantén las versiones normalizadas como atributos de comparación, no como sustitutos silenciosos de la ficha. Define también qué ocurre con un dato ausente, un campo con varios valores o una dirección antigua. Un proceso de normalización útil es versionado, reproducible y trazable, de modo que un cambio en la regla se pueda probar con una muestra antes de ejecutarlo sobre todo el CRM."
+          ],
+          "en": [
+            "Build comparable representations of authorised fields to discover matches without modifying the original information. For example, identify differences in spaces, capitalisation and contact formatting. Do not strip every suffix or segment of business names without assessing its meaning. Similar values may belong to separate entities. Maintain normalised versions as comparison attributes rather than silently replacing CRM fields. Define how to handle missing data, multi-valued fields and old addresses. A useful normalisation process is versioned, reproducible and traceable, so a change to the matching rule can be tested on a sample before processing the entire CRM. This also helps business reviewers understand why apparently different records were marked as candidates."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Combinar reglas exactas y similitud sin confundirlas",
+          "en": "Combine exact rules and similarity without conflating them"
+        },
+        "paragraphs": {
+          "es": [
+            "Una regla exacta puede localizar fichas con un identificador externo igual, o contrastar los campos que el negocio haya definido como determinantes. Una comparación aproximada puede sugerir coincidencias cuando existen variaciones ortográficas o formatos distintos. Conviene registrar por qué se ha generado cada candidato, qué campos coinciden y cuáles contradicen la hipótesis. No conviertas una puntuación en una probabilidad de identidad sin calibración. Los casos con identificadores fuertes contradictorios requieren especial cuidado. Una estrategia es preparar grupos pequeños de posibles duplicados y priorizar los candidatos para revisión. Si se generan cientos de coincidencias de baja confianza, revisa las reglas en lugar de trasladar toda la carga al equipo comercial."
+          ],
+          "en": [
+            "An exact matching rule may locate records sharing an external identifier or compare fields that the business has defined as authoritative. Approximate matching can suggest candidates when spelling or formatting varies. Record why each candidate was generated, which fields match and which conflict with the hypothesis. Do not interpret a similarity score as a calibrated probability of identity. Cases involving conflicting strong identifiers deserve special care. One approach is to prepare small groups of potential duplicates and prioritise candidates for review. If the process generates hundreds of low-confidence matches, revise the rules rather than transferring the entire burden to the sales team. Use separate candidate-generation and review stages to make error analysis possible."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Preparar una ficha de revisión con contexto",
+          "en": "Prepare a review case with context"
+        },
+        "paragraphs": {
+          "es": [
+            "El revisor necesita saber qué impacto tendría una fusión. Junto a los campos comparados, muestra fechas de modificaciones, propietarios de las fichas, oportunidades asociadas, tareas abiertas, historial relevante y referencias a sistemas relacionados, siempre dentro de sus permisos. Identifica datos que deben conservarse de forma independiente. Una propuesta puede sugerir qué registro sobreviviría y qué valores deberían trasladarse, explicando los conflictos. No presentes al modelo como fuente de verdad respecto a una preferencia del cliente o a una autorización de contacto ausente. Si no existen pruebas suficientes, el resultado correcto puede ser dejar ambas fichas separadas. Un registro de la razón de esa decisión ayuda a evitar repetir la misma revisión periódicamente."
+          ],
+          "en": [
+            "A reviewer needs to understand the potential impact of a merge. Alongside compared fields, display modification dates, record owners, related opportunities, outstanding tasks, relevant history and references to other systems, always within the reviewer's permissions. Identify information that must remain independent. A proposal may suggest which record would survive and which values should move, explaining conflicting information. Do not present model output as the source of truth concerning a customer's preferences or missing contact permission. If evidence is insufficient, maintaining both records separately may be the correct outcome. Recording the reason for that decision helps avoid repeating the same review in every periodic clean-up. Give reviewers the option to defer complex cases."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Diseñar reglas de supervivencia por atributo",
+          "en": "Design field-level survivorship rules"
+        },
+        "paragraphs": {
+          "es": [
+            "La selección de la ficha principal no implica que todos sus valores sean los correctos. Una dirección puede estar más actualizada en una ficha, un identificador fiable en otra y una nota relevante en ambas. Define reglas de supervivencia por campo: fuente preferente, fecha de comprobación, permiso y necesidad de revisión. No sobrescribas datos verificados con valores generados o extraídos sin comprobar. Las preferencias de comunicación y restricciones asociadas deben conservarse de forma que no se habilite una comunicación antes prohibida. El CRM concreto determina qué ocurre con registros relacionados tras una fusión; revisa sus funciones documentadas y realiza pruebas con datos sintéticos. Diseña cómo recuperar o reparar una operación antes de usarla en producción."
+          ],
+          "en": [
+            "Selecting the surviving record does not make all its values correct. One record might contain the more recent address, another a reliable identifier, and both relevant notes. Establish field-level survivorship rules covering preferred source, verification date, permission and review requirements. Do not overwrite verified data with generated or unchecked extracted values. Communication preferences and associated restrictions must be preserved so that consolidation does not accidentally enable previously prohibited contact. The specific CRM determines what happens to related records after merging; review its documented behaviour and test with synthetic data. Design how to recover from or remediate a failed operation before using it in production. Preserve the evidence behind every significant decision."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Ejemplo: dos fichas de una misma cuenta potencial",
+          "en": "Example: two records for a possible duplicate account"
+        },
+        "paragraphs": {
+          "es": [
+            "Imagina un distribuidor que tiene una empresa importada desde una hoja de cálculo y otra registrada mediante un formulario web. Los nombres se parecen, pero los identificadores empresariales no están completos. El asistente localiza coincidencias de dominio, indica qué campos faltan y encuentra una oportunidad abierta en una ficha. No fusiona ambas cuentas. El responsable comercial obtiene una referencia fiable, comprueba la relación y decide si la cuenta importada representa la misma empresa o una entidad del grupo. Si autoriza una modificación, el servicio valida que las fichas mantienen la misma versión revisada y registra el resultado. Si las evidencias demuestran entidades diferentes, se conserva la separación. Ejemplo ficticio; no implica que exista un conector configurado."
+          ],
+          "en": [
+            "Imagine a distributor with one account imported from a spreadsheet and another registered through a web form. Their names look similar but business identifiers are incomplete. An assistant finds matching domain information, indicates missing fields and discovers an open opportunity on one account. It does not merge them. The commercial owner obtains a reliable reference, checks their relationship and determines whether the imported account represents the same business or another group entity. If a change is approved, the integration checks that the records still match the reviewed versions and records the actual result. If evidence establishes separate entities, they stay separate. This fictional example does not imply a configured integration exists."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Prevenir duplicados en entradas nuevas",
+          "en": "Prevent duplicates during new record creation"
+        },
+        "paragraphs": {
+          "es": [
+            "Una limpieza masiva solo resuelve una parte del problema si los canales siguen creando registros con reglas distintas. Revisa formularios, importaciones, integraciones y altas manuales para identificar puntos de entrada. Antes de crear un contacto, una operación acotada puede consultar candidatos dentro de su unidad y devolver un resultado para revisión. Los permisos deben evitar que una búsqueda revele fichas de áreas que el solicitante no está autorizado a consultar. Define qué hacer cuando la búsqueda no está disponible: conservar la solicitud pendiente puede ser preferible a crear registros repetidos. Los proveedores de CRM ofrecen mecanismos de detección con alcances concretos; comprueba qué sucede también en importaciones, actualizaciones y sincronizaciones, no solo en el formulario interactivo."
+          ],
+          "en": [
+            "Bulk cleansing addresses only one part of the problem when ingestion channels still create records under different rules. Review forms, imports, integrations and manual entry to identify every entry point. Before creating a contact, a bounded operation can query candidates within the appropriate business unit and return them for review. Permissions should prevent the search from revealing records that the requester cannot access. Define what to do if search becomes unavailable: retaining a pending request may be preferable to creating repeat records. CRM providers offer detection mechanisms with particular scopes; check how imports, updates and synchronisation behave, not just the interactive entry form. Preventing recurrence requires controls across all relevant channels."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Métricas de calidad y pruebas antes de ejecutar cambios",
+          "en": "Quality metrics and testing before making changes"
+        },
+        "paragraphs": {
+          "es": [
+            "Mide los casos revisados, coincidencias confirmadas entre los candidatos, fusiones revertidas o corregidas, referencias relacionadas que necesitan reparación y solicitudes nuevas bloqueadas por reglas excesivas. Distingue precisión de cobertura: pocas coincidencias de alta calidad no garantizan que se hayan detectado todos los duplicados. Construye una muestra etiquetada por personas con entidades parecidas que no deban fusionarse. Prueba campos ausentes, importaciones antiguas, cambios de organización y modificaciones concurrentes. Mantén identificadores de operación y verifica cada resultado en el CRM. No calcules el ahorro únicamente a partir de fichas eliminadas; incluye esfuerzo de revisión y problemas evitados o detectados. Es preferible una intervención pequeña y medible que una limpieza irreversible sin evidencia."
+          ],
+          "en": [
+            "Measure reviewed cases, confirmed matches among candidates, reverted or corrected merges, relationship references needing repair and new requests blocked by overbroad rules. Distinguish precision from coverage: a small number of high-quality matches does not guarantee that all duplicates were found. Build a human-labelled sample that includes similar-looking entities that must remain separate. Test missing fields, older imports, organisation changes and concurrent updates. Keep operation identifiers and confirm each result in the CRM. Do not derive savings solely from records removed; include review effort and problems prevented or detected. A small, measurable intervention is preferable to irreversible cleansing without evidence. Compare both the new workflow and the baseline on the same categories of cases."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Cuándo usar IA y cuál es el siguiente paso",
+          "en": "When to use AI and how to get started"
+        },
+        "paragraphs": {
+          "es": [
+            "La detección determinista debería resolver las comprobaciones exactas que tengan reglas claras. Un empleado IA puede complementar ese flujo interpretando solicitudes, identificando candidatos para revisión y explicando diferencias textuales con referencias verificables. El acceso a datos debe delimitarse por finalidad, ámbito y herramientas permitidas; la escritura requiere controles ajenos al modelo. Empieza por una muestra controlada y separados los datos de prueba de producción. Si quieres explorar el caso con IA Empleado, parte de la automatización de CRM y prepara varios ejemplos anonimizados, con objetos, reglas y resultados esperados. Una demostración útil enseña también cuándo el asistente se abstiene y cómo se aprueba una propuesta, no solo una coincidencia aparentemente convincente."
+          ],
+          "en": [
+            "Deterministic detection should handle exact checks governed by clear rules. An AI employee may complement this workflow by interpreting requests, identifying candidates for review and explaining textual differences using verifiable references. Access should be restricted by purpose, scope and permitted tools; writes need controls independent of the model. Start with a controlled sample and keep test data separate from production data. If exploring this case with IA Empleado, start from its CRM automation material and prepare anonymised examples containing entities, rules and expected outcomes. A useful demonstration shows when an assistant abstains and how a proposal is approved, not merely an apparently convincing match. Confirm the deployment's actual connectors and permissions before considering operational use."
+          ]
+        }
+      }
+    ],
+    "takeaways": {
+      "es": [
+        "No confundir similitud de datos con identidad confirmada.",
+        "Revisar campos, relaciones y permisos antes de fusionar.",
+        "Medir falsos positivos y prevenir recurrencias en los canales de entrada."
+      ],
+      "en": [
+        "Do not equate data similarity with confirmed identity.",
+        "Review fields, relationships and permissions before merging.",
+        "Measure false positives and prevent recurrence at intake."
+      ]
+    },
+    "relatedLandingKey": "ai-crm-automation",
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "editorial": {
+      "primaryKeyword": {
+        "es": "limpieza de datos CRM",
+        "en": "CRM data cleansing"
+      },
+      "supportingKeywords": {
+        "es": [
+          "duplicados en CRM",
+          "calidad de datos CRM",
+          "deduplicación de contactos",
+          "normalización de datos comerciales"
+        ],
+        "en": [
+          "CRM deduplication",
+          "duplicate CRM records",
+          "contact data quality",
+          "CRM data hygiene"
+        ]
+      },
+      "searchIntent": "informational",
+      "cluster": "crm-data-quality",
+      "canonicalRole": "support",
+      "conversionRole": "education",
+      "researchBasis": [
+        "2026-12-23 Semrush ES: limpieza de datos 110 búsquedas mensuales estimadas, KD 29; calidad de datos 110, KD 25, both broader; no exact ES metric returned for proposed long-tail. UK CRM data cleansing 170, KD 12; CRM deduplication 40, KD reported 0.",
+        "2026-12-23 official Microsoft documentation: https://learn.microsoft.com/en-us/power-platform/admin/detect-duplicate-records/ and https://learn.microsoft.com/en-us/power-apps/user/merge-duplicate-records . No claim of supported connector.",
+        "2026-12-23 repository owner review: distinct from broad CRM integration and permissions matrix, focussing on duplicate identity and field survivorship."
+      ]
+    }
+  }
+]
