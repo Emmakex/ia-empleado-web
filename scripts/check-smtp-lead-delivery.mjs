@@ -102,7 +102,7 @@ for (const variable of [
   if (!env.includes(variable)) throw new Error(`SMTP env template missing variable: ${variable}`);
 }
 
-if (!pkg.includes('"nodemailer": "10.6.7"')) {
+if (!pkg.includes('"nodemailer": "10.6.9"')) {
   throw new Error("Nodemailer runtime dependency is missing or not pinned to the validated version");
 }
 
