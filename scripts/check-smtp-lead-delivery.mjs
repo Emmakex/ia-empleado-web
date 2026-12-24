@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import assert from "node:assert/strict";
+import nodemailer from "nodemailer";
 
 const files = {
   smtp: "lib/lead-smtp-delivery.ts",
@@ -102,7 +104,7 @@ for (const variable of [
   if (!env.includes(variable)) throw new Error(`SMTP env template missing variable: ${variable}`);
 }
 
-if (!pkg.includes('"nodemailer": "10.6.9"')) {
+if (!pkg.includes('"nodemailer": "10.6.11"')) {
   throw new Error("Nodemailer runtime dependency is missing or not pinned to the validated version");
 }
 
@@ -144,5 +146,30 @@ for (const phrase of [
 if (!production.includes("tests/lead-intake.spec.ts")) {
   throw new Error("Production verification does not include lead intake QA");
 }
+
+// GHSA-ppgq-hq5v-jvjg: verify the patched parser without a network or SMTP credentials.
+const localTransport = nodemailer.createTransport({ jsonTransport: true });
+const syntheticFrom = "sender@example.invalid";
+const regular = await localTransport.sendMail({
+  from: syntheticFrom,
+  to: ["lead@example.invalid", "sales@example.invalid"],
+  subject: "Synthetic SMTP contract",
+  text: "No external delivery.",
+});
+assert.deepEqual(regular.envelope.to, ["lead@example.invalid", "sales@example.invalid"]);
+
+for (const malformed of [
+  "<wrong@example.invalid(@allowed.invalid",
+  "wrong@example.invalid<(@allowed.invalid",
+]) {
+  const result = await localTransport.sendMail({
+    from: syntheticFrom,
+    to: malformed,
+    subject: "Synthetic parser regression",
+    text: "No external delivery.",
+  });
+  assert.deepEqual(result.envelope.to, [], "Malformed address must not produce an SMTP recipient");
+}
+console.log("Nodemailer GHSA-ppgq-hq5v-jvjg parser regression OK (JSON transport only).");
 
 console.log("Hostinger SMTP lead-delivery contract OK: minimal diagnostic message, server-only secrets, explicit SMTP transport, full-recipient acceptance and historical production evidence preserved.");
