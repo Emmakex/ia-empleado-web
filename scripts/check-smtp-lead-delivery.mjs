@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import assert from "node:assert/strict";
+import nodemailer from "nodemailer";
 
 const files = {
   smtp: "lib/lead-smtp-delivery.ts",
@@ -39,6 +41,8 @@ for (const token of [
   "LEAD_NOTIFICATION_TO",
   "LEAD_NOTIFICATION_SUBJECT_PREFIX",
   "connectionTimeout",
+  "disableFileAccess: true",
+  "disableUrlAccess: true",
   "greetingTimeout",
   "socketTimeout",
   'minVersion: "TLSv1.2"',
@@ -102,7 +106,7 @@ for (const variable of [
   if (!env.includes(variable)) throw new Error(`SMTP env template missing variable: ${variable}`);
 }
 
-if (!pkg.includes('"nodemailer": "10.6.9"')) {
+if (!pkg.includes('"nodemailer": "11.2.0"')) {
   throw new Error("Nodemailer runtime dependency is missing or not pinned to the validated version");
 }
 
@@ -144,5 +148,56 @@ for (const phrase of [
 if (!production.includes("tests/lead-intake.spec.ts")) {
   throw new Error("Production verification does not include lead intake QA");
 }
+
+// GHSA-ppgq-hq5v-jvjg: verify the patched parser without a network or SMTP credentials.
+const localTransport = nodemailer.createTransport({ jsonTransport: true });
+const syntheticFrom = "sender@example.invalid";
+const regular = await localTransport.sendMail({
+  from: syntheticFrom,
+  to: ["lead@example.invalid", "sales@example.invalid"],
+  subject: "Synthetic SMTP contract",
+  text: "No external delivery.",
+});
+assert.deepEqual(regular.envelope.to, ["lead@example.invalid", "sales@example.invalid"]);
+
+for (const malformed of [
+  "<wrong@example.invalid(@allowed.invalid",
+  "wrong@example.invalid<(@allowed.invalid",
+]) {
+  await assert.rejects(
+    localTransport.sendMail({
+      from: syntheticFrom,
+      to: malformed,
+      subject: "Synthetic parser regression",
+      text: "No external delivery.",
+    }),
+    { code: "EENVELOPE" },
+    "Malformed address must be rejected before transport",
+  );
+}
+console.log("Nodemailer GHSA-ppgq-hq5v-jvjg parser regression OK (JSON transport only).");
+
+// Plain-text intake must not load files or fetch URLs even if attachment options
+// are introduced accidentally. JSON transport avoids any real SMTP delivery.
+const sandboxedTransport = nodemailer.createTransport({
+  jsonTransport: true,
+  disableFileAccess: true,
+  disableUrlAccess: true,
+});
+for (const [attachment, code] of [
+  [{ path: "./package.json" }, "EFILEACCESS"],
+  [{ href: "https://example.invalid/no-network" }, "EURLACCESS"],
+]) {
+  await assert.rejects(
+    sandboxedTransport.sendMail({
+      from: syntheticFrom,
+      to: "lead@example.invalid",
+      text: "Synthetic attachment guard",
+      attachments: [attachment],
+    }),
+    { code },
+  );
+}
+console.log("Nodemailer attachment access guards OK (no file read or URL fetch).");
 
 console.log("Hostinger SMTP lead-delivery contract OK: minimal diagnostic message, server-only secrets, explicit SMTP transport, full-recipient acceptance and historical production evidence preserved.");
