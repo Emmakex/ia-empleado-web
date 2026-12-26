@@ -1,7 +1,7 @@
 import type { Locale } from "../../../../lib/i18n";
 import { isBrandPreviewSurface, renderBrandSocialPreview } from "../../../../lib/brand-social-previews";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 export async function GET(
   _request: Request,
@@ -14,5 +14,5 @@ export async function GET(
     return new Response("Unknown preview surface", { status: 404 });
   }
 
-  return renderBrandSocialPreview(locale, surface);
+  return await renderBrandSocialPreview(locale, surface);
 }
