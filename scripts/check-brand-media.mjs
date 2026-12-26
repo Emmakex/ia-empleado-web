@@ -35,6 +35,17 @@ for (const token of ["clara", "alex", "sofia", "javier", "1200", "630", "renderB
 }
 if (!route.includes("renderBrandSocialPreview") || !route.includes("isBrandPreviewSurface")) throw new Error("Brand preview route is not restricted to registered surfaces");
 
+// Social preview rendering must use packaged assets rather than the public network.
+for (const token of ["rasterPreviewAsset", "sharp(source).png()", "rasterPreviewAsset(character.asset)", "markAsset", "characterAssets[index]"]) {
+  if (!renderer.includes(token)) throw new Error(`Social preview missing local rasterization contract: ${token}`);
+}
+if (!route.includes('export const runtime = "nodejs"') || !route.includes("return await renderBrandSocialPreview")) {
+  throw new Error("Social preview must await local rasterization in the Node runtime");
+}
+if (renderer.includes('https://iaempleado.com/branding/') || renderer.includes('https://iaempleado.com${character.asset}')) {
+  throw new Error("Social preview must not depend on remote brand asset requests");
+}
+
 for (const token of ["BrandCampaignFormat", "getBrandCharacters", "renderBrandCampaignMedia", "brandCampaignUrl", "landscape", "square", "portrait", "story"]) {
   if (!campaignRenderer.includes(token)) throw new Error(`Campaign renderer missing contract token: ${token}`);
 }
