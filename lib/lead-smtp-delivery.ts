@@ -192,6 +192,9 @@ export async function deliverLeadViaSmtp(input: LeadSmtpDeliveryInput): Promise<
     port: config.port,
     secure: config.secure,
     requireTLS: !config.secure,
+    // Leads are plain text; never load local files or remote attachment URLs.
+    disableFileAccess: true,
+    disableUrlAccess: true,
     auth: {
       user: config.user,
       pass: config.password,

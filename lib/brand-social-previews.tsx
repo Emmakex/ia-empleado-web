@@ -1,4 +1,7 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 import type { Locale } from "./i18n";
 import { getBrandCharacters } from "./brand-characters";
 
@@ -192,13 +195,34 @@ export function brandPreviewUrl(locale: Locale, surface: BrandPreviewSurface): s
   return `https://iaempleado.com/brand-preview/${locale}/${surface}`;
 }
 
-export function renderBrandSocialPreview(locale: Locale, surface: BrandPreviewSurface): ImageResponse {
+const previewAssetCache = new Map<string, Promise<string>>();
+
+// Assets come exclusively from the fixed brand catalog, never from request parameters.
+// Rasterize locally so the preview works during CI, deployments and public-origin outages.
+function rasterPreviewAsset(publicPath: string): Promise<string> {
+  const cached = previewAssetCache.get(publicPath);
+  if (cached) return cached;
+
+  const promise = (async () => {
+    const source = await readFile(join(process.cwd(), "public", publicPath.replace(/^\/+/, "")));
+    const png = await sharp(source).png().toBuffer();
+    return `data:image/png;base64,${png.toString("base64")}`;
+  })();
+  previewAssetCache.set(publicPath, promise);
+  void promise.catch(() => previewAssetCache.delete(publicPath));
+  return promise;
+}
+
+export async function renderBrandSocialPreview(locale: Locale, surface: BrandPreviewSurface): Promise<ImageResponse> {
   const copy = previewCopy[locale][surface];
   const allCharacters = getBrandCharacters(locale);
   const characters = copy.characterIds
     .map((id) => allCharacters.find((character) => character.id === id))
     .filter((character): character is NonNullable<typeof character> => Boolean(character));
-  const markUrl = "https://iaempleado.com/branding/ia-empleado-mark.svg";
+  const [markAsset, ...characterAssets] = await Promise.all([
+    rasterPreviewAsset("/branding/ia-empleado-mark.svg"),
+    ...characters.map((character) => rasterPreviewAsset(character.asset)),
+  ]);
 
   return new ImageResponse(
     (
@@ -220,7 +244,7 @@ export function renderBrandSocialPreview(locale: Locale, surface: BrandPreviewSu
         <div style={{ display: "flex", width: "100%", padding: "58px 64px", gap: 46 }}>
           <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: characters.length ? "61%" : "72%" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-              <img src={markUrl} width="58" height="58" alt="" />
+              <img src={markAsset} width={58} height={58} alt="" />
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <div style={{ fontSize: 28, fontWeight: 800, letterSpacing: "-0.02em" }}>IA Empleado</div>
                 <div style={{ marginTop: 4, fontSize: 15, fontWeight: 700, letterSpacing: ".14em", color: "#5b5ff5" }}>{copy.eyebrow}</div>
@@ -242,7 +266,7 @@ export function renderBrandSocialPreview(locale: Locale, surface: BrandPreviewSu
             <div style={{ position: "absolute", width: 300, height: 300, border: "2px solid rgba(91,95,245,.12)", borderRadius: 999 }} />
             <div style={{ position: "absolute", width: 215, height: 215, border: "2px dashed rgba(91,95,245,.16)", borderRadius: 999 }} />
             <div style={{ display: "flex", width: 118, height: 118, borderRadius: 999, alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,.96)", border: "1px solid rgba(91,95,245,.18)", boxShadow: "0 20px 55px rgba(79,70,229,.14)" }}>
-              <img src={markUrl} width="62" height="62" alt="" />
+              <img src={markAsset} width={62} height={62} alt="" />
             </div>
 
             {characters.map((character, index) => {
@@ -255,7 +279,7 @@ export function renderBrandSocialPreview(locale: Locale, surface: BrandPreviewSu
               const pos = positions[index] ?? positions[0];
               return (
                 <div key={character.id} style={{ position: "absolute", display: "flex", flexDirection: "column", width: 118, overflow: "hidden", borderRadius: 20, border: "1px solid rgba(148,163,184,.24)", background: "white", boxShadow: "0 18px 40px rgba(15,23,42,.10)", ...pos }}>
-                  <img src={`https://iaempleado.com${character.asset}`} width="118" height="120" style={{ objectFit: "cover", objectPosition: "center top" }} alt="" />
+                  <img src={characterAssets[index]} width={118} height={120} style={{ objectFit: "cover", objectPosition: "center top" }} alt="" />
                   <div style={{ display: "flex", flexDirection: "column", padding: "8px 10px 10px", background: "rgba(255,255,255,.98)" }}>
                     <span style={{ fontSize: 15, fontWeight: 800 }}>{character.name}</span>
                     <span style={{ marginTop: 2, fontSize: 10, color: "#64748b" }}>{character.shortRole}</span>
