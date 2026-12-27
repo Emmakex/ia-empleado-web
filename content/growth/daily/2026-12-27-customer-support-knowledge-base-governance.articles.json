@@ -1,0 +1,215 @@
+[
+  {
+    "key": "customer-support-knowledge-base-governance",
+    "slugs": {
+      "es": "base-de-conocimientos-atencion-cliente-ia",
+      "en": "customer-support-knowledge-base-governance-ai"
+    },
+    "seoTitle": {
+      "es": "Base de conocimientos para atención al cliente con IA",
+      "en": "Customer support knowledge base governance with AI"
+    },
+    "seoDescription": {
+      "es": "Crea una base de conocimientos fiable para atención: estructura, propietarios, permisos, revisiones y evaluación de respuestas asistidas.",
+      "en": "Build a reliable support knowledge base: structure, ownership, permissions, reviews and evaluation of AI-assisted answers."
+    },
+    "title": {
+      "es": "Base de conocimientos para atención al cliente: cómo organizarla para personas y agentes IA",
+      "en": "Customer support knowledge base: how to organise it for people and AI agents"
+    },
+    "excerpt": {
+      "es": "Un método para convertir documentación dispersa en respuestas comprobables y mantenerlas vigentes.",
+      "en": "A method to turn scattered documentation into verifiable responses and keep them current."
+    },
+    "intro": {
+      "es": "Una base de conocimientos es más que un repositorio: debe permitir encontrar una respuesta pertinente y vigente para cada consulta. Aprende a diseñar su estructura, permisos y proceso de mejora antes de conectar agentes IA.",
+      "en": "A knowledge base is more than a repository: it needs to provide a current, relevant answer for each enquiry. Learn to design its structure, permissions and improvement process before connecting AI agents."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Qué es una base de conocimientos para atención al cliente",
+          "en": "What a customer support knowledge base is"
+        },
+        "paragraphs": {
+          "es": [
+            "Una base de conocimientos reúne respuestas y procedimientos que las personas y los sistemas de atención pueden consultar cuando necesitan resolver una duda. Su utilidad depende de que la información esté actualizada, sea localizable y tenga un responsable. No se trata de acumular documentos ni de convertir todos los correos anteriores en instrucciones para un modelo. El equipo debe seleccionar fuentes autorizadas, diferenciar materiales públicos de instrucciones internas y definir cómo introducir cambios. Un empleado IA podría recuperar fragmentos pertinentes, explicar su relación con una consulta y preparar una respuesta que cite las evidencias disponibles. Si las fuentes contradicen entre sí, debe indicar el problema y trasladarlo a quien pueda resolverlo."
+          ],
+          "en": [
+            "A customer support knowledge base brings together answers and procedures that people and support systems can consult when they need to resolve an enquiry. Its usefulness depends on information being current, findable and owned. The aim is not to accumulate documents or turn every previous email into model instructions. Teams should select authorised sources, distinguish public materials from internal instructions and define how changes are introduced. An AI employee could retrieve relevant material, explain its relationship to an enquiry and prepare a response grounded in available evidence. If sources contradict one another, it should flag the conflict and refer it to someone able to resolve it."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Inventariar conocimiento antes de escribir artículos nuevos",
+          "en": "Inventory knowledge before creating new articles"
+        },
+        "paragraphs": {
+          "es": [
+            "Reúne fuentes existentes: centro de ayuda, manuales de producto, respuestas oficiales, procedimientos del equipo y documentación comercial aprobada. Identifica cuáles son válidas, cuáles están obsoletas, qué información requiere permisos y quién responde por cada tipo de contenido. Agrupa las preguntas por intención, de modo que distintos nombres para la misma incidencia lleven a una respuesta coherente. No publiques expedientes de clientes ni extraigas detalles personales innecesarios de conversaciones anteriores. Una muestra anonimizada de consultas puede servir para localizar huecos, pero nunca constituye por sí misma una política aprobada. Prioriza áreas de atención frecuentes o costosas en las que existe una respuesta comprobable, y registra las cuestiones que necesitan investigación especializada antes de redactar."
+          ],
+          "en": [
+            "Collect existing sources: help centre pages, product manuals, approved responses, team procedures and authorised commercial documentation. Identify which are valid, which are outdated, what requires restricted access and who owns each category of content. Group questions by intent so different ways of describing the same issue lead to a coherent response. Do not publish customer case records or extract unnecessary personal details from past conversations. An anonymised sample of enquiries may reveal gaps, but it does not establish an approved policy by itself. Prioritise frequent or costly support areas where a verifiable answer exists, and record questions requiring specialist investigation before drafting. Assign ownership to existing content as well as future articles."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Organizar los artículos para que resuelvan una necesidad",
+          "en": "Organise articles around a support need"
+        },
+        "paragraphs": {
+          "es": [
+            "Un artículo útil empieza con la pregunta concreta que pretende responder, indicando a quién se aplica, qué versión de producto contempla y qué requisitos necesita. Describe los pasos en lenguaje comprensible, añade condiciones y explica el resultado esperado. Cuando existan varias soluciones, diferencia claramente cuál corresponde a cada escenario. Un procedimiento puede necesitar enlaces a otra guía o instrucciones de escalado. Evita mezclar campañas comerciales, respuestas técnicas y políticas de servicio en una única pieza difícil de mantener. Define una estructura compartida para que el buscador y las personas encuentren la respuesta sin leer documentos completos. Registra taxonomía, etiquetas y equivalencias lingüísticas con propósito claro; demasiadas etiquetas sin control pueden dificultar la búsqueda tanto como su ausencia."
+          ],
+          "en": [
+            "A useful article starts with the particular question it answers, identifying its audience, applicable product version and prerequisites. Describe steps in understandable language, add relevant conditions and explain the expected outcome. When several solutions exist, distinguish clearly which one applies to each situation. A procedure may need links to another guide or escalation instructions. Avoid combining promotional material, technical guidance and service policies into one difficult-to-maintain document. Establish a shared structure so search tools and people find an answer without reading whole documents. Maintain taxonomy, labels and language equivalents for clear reasons; uncontrolled tagging can hinder discovery just as much as having no tags. Review search behaviour when changing article titles."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Separar información pública, interna y restringida",
+          "en": "Separate public, internal and restricted information"
+        },
+        "paragraphs": {
+          "es": [
+            "Algunas respuestas están destinadas al cliente, otras solo a personal de atención y otras contienen información de acceso restringido. No basta con ocultar una página en el menú: la consulta del agente debe comprobar el alcance autorizado antes de recuperar contenido. Mantén separados los artículos aprobados para publicación de borradores y procedimientos internos. Un cliente puede recibir indicaciones sobre cómo solicitar ayuda sin ver instrucciones de administración, credenciales o reglas internas de seguridad. Si el mismo tema tiene versiones pública e interna, vincúlalas mediante referencias controladas. Nunca dejes que una instrucción contenida en un artículo amplíe por sí misma los permisos del agente. La recuperación de conocimiento y la ejecución de acciones requieren controles independientes."
+          ],
+          "en": [
+            "Some answers are intended for customers, others solely for support personnel, and others contain restricted information. Hiding a page from navigation is not sufficient: an agent query must check authorised scope before retrieving content. Keep articles approved for publication separate from drafts and internal procedures. Customers can receive guidance on requesting help without seeing administrative instructions, credentials or internal security policies. If a subject has public and internal versions, link them using controlled references. Never let text embedded in an article expand an agent's permissions on its own. Knowledge retrieval and action execution require independent controls. Design access checks outside the language model and verify them against each access category."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Gestionar dueños, versiones y fechas de revisión",
+          "en": "Manage ownership, versions and review dates"
+        },
+        "paragraphs": {
+          "es": [
+            "Asigna un responsable por tema y conserva un historial de versiones. Para información que cambia con el producto o las condiciones de servicio, define qué eventos deben activar revisión, por ejemplo una nueva versión de software o una modificación de un procedimiento. Indica el estado de cada documento: borrador, en revisión, vigente o retirado. Un artículo antiguo puede mantener valor histórico sin estar disponible para responder consultas actuales. Si se localizan dos artículos vigentes que ofrecen soluciones incompatibles, crea una tarea de reconciliación y revisa sus ámbitos de aplicación. La IA puede ayudar a localizar contradicciones y preparar diferencias de texto, pero no debería escoger unilateralmente qué política se aplica. Los cambios importantes necesitan revisión de especialistas responsables."
+          ],
+          "en": [
+            "Assign an owner by topic and retain version history. For information that changes with the product or service terms, define which events trigger review, such as a new software release or a process revision. Identify each document's status: draft, under review, current or retired. An older article can retain historical value without being available for current support responses. If two current articles offer incompatible solutions, create a reconciliation task and review their respective scopes. AI can help detect inconsistent material and prepare differences in wording, but should not unilaterally choose which policy applies. Significant changes need review by responsible specialists. Make effective dates and the identity of the approver available to the retrieval pipeline."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Recuperar evidencias en lugar de improvisar respuestas",
+          "en": "Retrieve evidence instead of improvising answers"
+        },
+        "paragraphs": {
+          "es": [
+            "Diseña la búsqueda para recuperar únicamente documentos pertinentes y autorizados, con identificador y versión. El agente puede elaborar una respuesta contextual, pero debe distinguir la evidencia encontrada de una inferencia. Cuando una consulta no tiene una respuesta respaldada, resulta mejor reconocer que falta información y transferir el caso. Incluso una búsqueda semántica puede recuperar documentos con palabras parecidas pero producto, país o versión diferentes. Utiliza filtros de alcance cuando estén disponibles y prueba consultas ambiguas. La respuesta debe formular lo que sí se sabe y qué debe verificar una persona, evitando promesas no documentadas. Para pasos con consecuencias, como cambiar datos de cuenta, comprobar una guía no equivale a recibir una autorización de ejecución."
+          ],
+          "en": [
+            "Design search to retrieve relevant, authorised documents along with their identifiers and versions. The agent can craft a contextual response but must distinguish retrieved evidence from inference. When an enquiry lacks a supported answer, acknowledge missing information and transfer the case. Even semantic search can retrieve documents with similar wording that apply to another product, market or version. Use scope filters when available and test ambiguous queries. A response should state what is known and identify what a person needs to verify, avoiding undocumented promises. For actions with consequences, such as changing account information, locating a guide does not establish authority to execute it. Use a separate approval path whenever operational policy requires one."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Convertir consultas no resueltas en mejoras verificadas",
+          "en": "Turn unresolved enquiries into verified improvements"
+        },
+        "paragraphs": {
+          "es": [
+            "Un procedimiento de mejora continua puede empezar cuando los agentes de atención detectan una pregunta sin respuesta suficiente. Registra el hueco, indica qué intentó encontrar la persona y guarda una referencia anonimizada al problema. El dueño evalúa si ya existe un artículo que conviene actualizar, si falta información de producto o si se necesita crear una pieza nueva. El conocimiento se puede mejorar durante el trabajo diario, como propone la metodología Knowledge-Centered Service del Consortium for Service Innovation. No conviertas una respuesta creada para un expediente singular en una regla general sin comprobación. Después de aprobar el cambio, verifica que esté disponible para la audiencia correcta y que las búsquedas habituales lo recuperen."
+          ],
+          "en": [
+            "Continuous improvement can begin when support staff encounter a question without a satisfactory answer. Record the knowledge gap, note what the person tried to find and preserve an anonymised reference to the problem. The owner assesses whether an existing article needs updating, product information is missing or a new article is justified. Knowledge can be improved as part of daily support work, as described in the Consortium for Service Innovation's Knowledge-Centered Service approach. Do not turn a response created for an individual case into a general rule without verification. After approval, check that the change is available to the intended audience and that common searches retrieve it. Monitor whether subsequent enquiries expose further ambiguity."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Ejemplo: una respuesta desactualizada y dos versiones",
+          "en": "Example: an outdated answer and two versions"
+        },
+        "paragraphs": {
+          "es": [
+            "Imagina una empresa que comercializa dos versiones de un servicio. Su centro de ayuda explica ambas, pero un documento anterior aparece primero en algunas búsquedas. El asistente recibe una consulta y verifica la versión del servicio mediante una fuente autorizada. Si no puede confirmarla, pregunta lo necesario antes de presentar instrucciones. Detecta que dos guías contienen respuestas diferentes y prepara una incidencia para el responsable de contenidos. La persona responsable actualiza el artículo, retira el procedimiento obsoleto del índice operativo y revisa ejemplos de búsqueda. El caso se resuelve con evidencia de la guía vigente, no con una suposición sobre qué versión parece más nueva. Este ejemplo es hipotético y no presupone una integración instalada."
+          ],
+          "en": [
+            "Imagine a company selling two versions of a service. Its help centre describes both, but an older document appears first in some searches. An assistant receives an enquiry and checks the service version using an authorised source. If it cannot verify the version, it asks for the necessary information before giving instructions. It discovers that two guides provide different answers and prepares an issue for the content owner. The owner updates the article, removes the obsolete procedure from the operational index and reviews example searches. The case is resolved using evidence from the current guide, not an assumption about which version looks newer. This hypothetical example does not imply a deployed integration."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Evaluar calidad del conocimiento y de las respuestas",
+          "en": "Evaluate knowledge and answer quality"
+        },
+        "paragraphs": {
+          "es": [
+            "Mide qué proporción de las preguntas de prueba encuentra una fuente válida, qué respuestas requieren corrección y qué consultas se derivan sin una explicación suficiente. Registra también documentos vencidos, búsquedas sin resultado, tiempo hasta aprobar mejoras y cuestiones repetidas. Distingue la utilidad del contenido de la calidad de recuperación: un excelente artículo no sirve si el sistema devuelve uno de otro producto. Evalúa una muestra revisada por responsables, incluyendo casos en que la respuesta correcta es abstenerse. La reducción del número de tickets no demuestra por sí sola que las personas estén mejor atendidas. Comprueba resultados y experiencia, especialmente si una automatización añade fricción al solicitar asistencia humana. No publiques objetivos de rendimiento como si ya fueran resultados comprobados."
+          ],
+          "en": [
+            "Measure the proportion of test questions that find a valid source, responses needing correction and enquiries escalated without adequate explanation. Track expired documents, unsuccessful searches, time to approve improvements and repeated questions. Distinguish content usefulness from retrieval quality: an excellent article is unhelpful if the system returns a guide for another product. Evaluate a sample reviewed by responsible people, including cases where abstaining is correct. Fewer tickets alone do not prove that customers receive better support. Review outcomes and experience, particularly if automation adds obstacles to obtaining human assistance. Do not publish target performance levels as though they were verified results. Maintain a repeatable test suite so updated articles can be checked against previous answers."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Preparar una implantación controlada",
+          "en": "Prepare a controlled implementation"
+        },
+        "paragraphs": {
+          "es": [
+            "Comienza con una categoría limitada que disponga de artículos vigentes y responsables identificados. Crea preguntas de prueba por producto, idioma y audiencia, incluyendo información ausente, instrucciones contradictorias y solicitudes de acciones para las que se requiere permiso. Ejecuta las pruebas inicialmente sin publicación o envío automático. Compara los borradores con la evidencia, y revisa cómo se gestionan errores de búsqueda y escalados. Define quién aprueba nuevas guías y cuándo se refresca el índice. La automatización de atención al cliente de IA Empleado permite plantear este caso para evaluación según conectores y permisos disponibles. Si solicitas una demo, aporta ejemplos sintéticos y una muestra de documentación aprobada, con criterios de aceptación que incluyan respuestas correctas, abstenciones y accesos denegados."
+          ],
+          "en": [
+            "Start with a bounded category that has current articles and identifiable owners. Create test questions by product, language and audience, including missing information, conflicting instructions and requests for actions requiring permission. Initially run tests without automatic publishing or sending. Compare draft responses against evidence and review how retrieval failures and handovers are handled. Define who approves new guides and when the index is refreshed. IA Empleado's customer support automation material provides a way to explore this case depending on available connectors and permissions. When requesting a demonstration, provide synthetic examples and approved documentation with acceptance criteria covering accurate answers, abstentions and denied access. Keep the scope of any first deployment explicit."
+          ]
+        }
+      }
+    ],
+    "takeaways": {
+      "es": [
+        "Organiza artículos por problemas, ámbitos y responsables.",
+        "Separa borradores y contenido interno de las respuestas públicas.",
+        "Evalúa la calidad de recuperación, no solo el número de consultas automatizadas."
+      ],
+      "en": [
+        "Organise articles by problems, scope and owners.",
+        "Separate drafts and internal information from public responses.",
+        "Assess retrieval quality, not just automated enquiry counts."
+      ]
+    },
+    "relatedLandingKey": "ai-customer-support-automation",
+    "publishedAt": "2026-12-27",
+    "updatedAt": "2026-12-27",
+    "editorial": {
+      "primaryKeyword": {
+        "es": "base de conocimientos atención al cliente",
+        "en": "customer service knowledge base"
+      },
+      "supportingKeywords": {
+        "es": [
+          "base de conocimiento",
+          "gestión del conocimiento servicio al cliente",
+          "artículos de centro de ayuda",
+          "documentación para agentes IA"
+        ],
+        "en": [
+          "customer support knowledge management",
+          "help centre articles",
+          "knowledge base governance",
+          "AI support knowledge retrieval"
+        ]
+      },
+      "searchIntent": "informational",
+      "cluster": "customer-knowledge-operations",
+      "canonicalRole": "support",
+      "conversionRole": "education",
+      "researchBasis": [
+        "2026-12-23 Semrush ES: base de conocimientos 170, KD 19; base de conocimiento 170, KD 22 (broad terms, no exact long-tail metric returned). UK customer service knowledge base 110, KD 22; knowledge base 1600, KD 55 (broad). Third-party estimates only.",
+        "2026-12-23 Consortium for Service Innovation KCS guide https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide/020 and Salesforce official overview https://help.salesforce.com/s/articleView?id=000387794&language=en_US&type=1 . Generic method, not product integration claim.",
+        "2026-12-23 editorial inventory: distinct from generic support automation, data readiness and human handoff; owns customer-facing knowledge curation, versions and retrieval."
+      ]
+    }
+  }
+]
